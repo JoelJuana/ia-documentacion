@@ -57,6 +57,6 @@ A través del servidor MCP `google-workspace`, el agente puede invocar de forma 
 
 ## Directrices Operativas para el Agente
 
-1. **Gestión de Autenticación**: El servidor de MCP depende de los tokens locales almacenados en el directorio del proyecto `apps/workspace-skill-lab`. Si el cliente no inicializa por falta de credenciales, guía al usuario a ejecutar `npm run auth` en dicho directorio para abrir el consentimiento OAuth de Google.
+1. **Gestión de Autenticación**: El servidor de MCP depende de los tokens locales almacenados en el directorio del proyecto `mcps/workspace-skill-lab`. Si el cliente no inicializa por falta de credenciales, guía al usuario a ejecutar `npm run auth` en dicho directorio para abrir el consentimiento OAuth de Google.
 2. **Consultas Inteligentes**: Cuando vayas a leer Sheets, prefiere limitar los rangos estrictamente a las zonas de datos que necesitas procesar para no sobrecargar el buffer de tokens en el prompt.
 3. **Escritura Ordenada**: Al actualizar valores en Google Sheets, formatea los datos en arrays bidimensionales y valida que coincidan las dimensiones del array con el rango definido en la petición.

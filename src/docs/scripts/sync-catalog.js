@@ -189,7 +189,8 @@ function discoverUnregisteredProjects(projectsList) {
 
   const scanRoots = [
     path.join(proyectosRoot, 'apps'),
-    path.join(proyectosRoot, 'apps', 'business-plans')
+    path.join(proyectosRoot, 'apps', 'business-plans'),
+    path.join(proyectosRoot, 'mcps')
   ];
 
   for (const scanRoot of scanRoots) {
@@ -373,6 +374,9 @@ function syncProjects() {
       absolutePath = path.join(proyectosRoot, 'docs', 'editorial');
     } else if (isBp) {
       relativePath = path.join('apps', 'business-plans', p.name);
+      absolutePath = path.join(proyectosRoot, relativePath);
+    } else if (fs.existsSync(path.join(proyectosRoot, 'mcps', p.name))) {
+      relativePath = path.join('mcps', p.name);
       absolutePath = path.join(proyectosRoot, relativePath);
     } else {
       relativePath = path.join('apps', p.name);
@@ -1198,6 +1202,11 @@ if (process.argv.includes('--watch')) {
     { targetPath: projectsJsonPath, recursive: false, filter: null },
     {
       targetPath: path.join(proyectosRoot, 'apps'),
+      recursive: true,
+      filter: f => /(?:README|CHANGELOG)\.md$|package\.json$/i.test(f)
+    },
+    {
+      targetPath: path.join(proyectosRoot, 'mcps'),
       recursive: true,
       filter: f => /(?:README|CHANGELOG)\.md$|package\.json$/i.test(f)
     },

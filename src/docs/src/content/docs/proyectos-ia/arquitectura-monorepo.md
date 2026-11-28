@@ -22,7 +22,6 @@ IA_Proyectos/
 │   ├── app-comunidad-paradas/                # Panel de gestión Comunidad Mercat de la Devesa (React)
 │   ├── app-notebook-studio/                  # Entorno interactivo de cuadernos digitales IA (React)
 │   ├── documentacion-farmacia/               # Portal de PNT y protocolos de farmacia (Astro Starlight)
-│   ├── workspace-skill-lab/                  # Servidor MCP local para Google Workspace (Node/TS)
 │   └── business-plans/                       # Suite integrada de 6 simuladores financieros (Vanilla + Vite)
 │       ├── app-bp-caravanas/                 # Custodia y alquiler de caravanas en naves industriales
 │       ├── app-bp-compra-farmacia/           # Compraventa de Oficina de Farmacia (Comprador vs Vendedor)
@@ -30,6 +29,9 @@ IA_Proyectos/
 │       ├── app-bp-inversion-compra-piso/     # Viabilidad financiera y fiscal de inversión en vivienda
 │       ├── app-bp-ramon-turro/               # Rehabilitación y explotación hotelera a 25 años (Girona)
 │       └── app-bp-velero/                    # Inversión, chárter y amortización de embarcaciones
+├── mcps/                                     # Laboratorio de servidores MCP locales (Node/TS)
+│   ├── fusion360-mcp-lab/                    # Servidor MCP y puente Python para Autodesk Fusion 360
+│   └── workspace-skill-lab/                  # Servidor MCP local para Google Workspace (Drive, Sheets, Calendar, Apps Script)
 ├── dist/                                     # Catálogo web unificado compilado para producción
 ├── docs/                                     # Documentación corporativa y Estudio Editorial A4
 │   └── editorial/                            # Centro Editorial y Visor Documental A4 (PDF + DOCX)

@@ -3,7 +3,7 @@ title: "fusion360-mcp-lab"
 description: "Ficha técnica y documentación de la aplicación Autodesk Fusion 360 MCP Lab (fusion360-mcp-lab)."
 ---
 
-*   **Ruta en repositorio**: `IA_Proyectos/apps/fusion360-mcp-lab/`
+*   **Ruta en repositorio**: `IA_Proyectos/mcps/fusion360-mcp-lab/`
 *   **Nombre Comercial**: Autodesk Fusion 360 MCP Lab
 *   **Tipo**: `node`
 *   **Creado el**: 2026-11-20
