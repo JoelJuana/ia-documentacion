@@ -74,3 +74,11 @@ La máquina local (`IA_Infraestructura`) cuenta con un conjunto de microservicio
   `npm run publish:auto --prefix "C:\Users\jjtei\Desktop\IA_Documentacion\src\docs"`
 - Este orquestador detecta si existen cambios documentales reales y, solo cuando los hay, sincroniza catálogos, audita el portal, compila Astro, indexa incrementalmente en el RAG local, despliega en Firebase Hosting (`https://antigravity.gironacc.com`) y sube el commit documental a GitHub.
 
+## 9. Sincronización Obligatoria MCP Skill
+- Todos los servidores MCP compartidos viven en `C:\Users\jjtei\Desktop\IA_Proyectos\mcps\<nombre-mcp>\`.
+- Siempre que crees un servidor MCP nuevo o modifiques funcionalmente uno existente (añadir/renombrar/eliminar herramientas, cambiar parámetros, flujos o capacidades), debes obligatoriamente:
+  1. Compilar y verificar el servidor MCP (`npm run build` si aplica).
+  2. Actualizar su skill asociada en `C:\Users\jjtei\Desktop\IA_Configuracion\skills\<skill_name>\SKILL.md` (o crearla si es un MCP nuevo) documentando las nuevas herramientas, parámetros y buenas prácticas de uso.
+  3. Copiar la skill actualizada al directorio activo `C:\Users\jjtei\.gemini\config\skills\<skill_name>\SKILL.md` (y sincronizarla en `C:\Users\jjtei\.claude\skills\` si aplica).
+  4. Verificar que las rutas en los `mcp_config.json` activos (Antigravity y Claude Desktop) estén al día y ejecutar `publish:auto` al cierre.
+
