@@ -1,15 +1,15 @@
 ---
 title: Plugin "comite-registral-cccat"
-description: "Suite integral v2.3 (5 agentes expertos + 15 motores deterministas) para Propiedad Horizontal en Cataluña: Sándwich de Doble Llave con 'Vecino Desconfiado' (auditor-consenso-vecinal + lint_friccion_vecinal.py) para lograr unanimidad sin saltar alarmas y con 100 % inscribibilidad, 376 preceptos oficiales BOE + 17 resoluciones, cierre 1-clic desde Excel (--from-excel), Notas Simples vs Censo (art. 20 LH), derramas 0,00 € desvío, Modelo 600 ATC / monitorios 4+1 años y defensa STC 4/2014."
+description: "Suite integral v2.3.1 (5 agentes expertos + 15 motores deterministas bilingües ES/CA) para Propiedad Horizontal en Cataluña: Sándwich de Doble Llave con 'Vecino Desconfiado' (auditor-consenso-vecinal + lint_friccion_vecinal.py con Matriz Win-Win, detector punitivo y Diff Diplomático + kit-consenso dinámico), 376 preceptos BOE + 17 resoluciones, cierre 1-clic desde Excel (--from-excel), Notas Simples vs Censo (art. 20 LH), derramas 0,00 € desvío, Modelo 600 ATC / monitorios 4+1 años y defensa STC 4/2014."
 ---
 
 *   **Ruta en repositorio**: `IA_Configuracion/plugins/comite-registral-cccat/`
-*   **Versión**: `v2.3.0`
+*   **Versión**: `v2.3.1`
 *   **Estado**: Activo
 
 ---
 
-# Comité Registral, Consenso Vecinal, Fiscal ATC y Propiedad Horizontal CCCat (`comite-registral-cccat` v2.3.0)
+# Comité Registral, Consenso Vecinal, Fiscal ATC y Propiedad Horizontal CCCat (`comite-registral-cccat` v2.3.1)
 
 Plugin especializado de Antigravity (**Unanimity & Industrial End-to-End Edition · 5 Agentes Expertos**) para redactar, diplomar ante los vecinos, auditar, celebrar Asambleas y blindar en Notaría y Registro **Estatutos, Reglamentos, Convocatorias, Cartas Explicativas y Dossiers Q&A de Sala, Papeletas nominales, Mesas en Excel vivo (`.xlsx`), Actas bilingües (`ca`/`es`), Certificados, Minutas `.docx`, Modelos 600 ATC, Derramas complejas, Monitorios y Recursos Gubernativos (`DGDyEJ` / `DGSJFP`)** en Cataluña.
 
@@ -24,8 +24,8 @@ Plugin especializado de Antigravity (**Unanimity & Industrial End-to-End Edition
 ## Arquitectura en Diez Capas Deterministas (`v2.3.0`)
 
 1. **Corpus Oficial del BOE (`376` preceptos de `20` normas) + Catálogo Verificado (`17` resoluciones) + `8` Manuales RAG (`00` a `07`)**.
-2. **Escáner Psicológico de Fricción Vecinal y Sándwich de Doble Llave (`lint_friccion_vecinal.py`)** *(Nuevo en `v2.3`)*:
-   - Calcula un **Índice de Riesgo de Alarma Vecinal (`0–100`)** artículo por artículo, cazando nombres propios/sociedades en Estatutos (`TRAJE_A_MEDIDA_NOMINAL`), léxico gatillo (*unilateral, a título gratuito, sobreelevación en titular, silencio positivo*) y exigiendo el **Triple Escudo Vecinal** (*Coste `0 €` / Cuotas inalteradas / Límite físico-estructural*) con el escudo económico siempre por delante.
+2. **Escáner Psicológico Bilingüe (`ES`/`CA`), Matriz Win-Win y Diff Diplomático (`lint_friccion_vecinal.py` v2.3.1)**:
+   - Calcula el **Índice de Riesgo de Alarma Vecinal (`0–100`)** artículo por artículo en castellano y catalán, caza *trajes a medida* nominales, cláusulas punitivas ilegales (*multas, corte de suministros, intereses > 15 %*), muros de letra pequeña (`> 430` palabras), audita la **Matriz Win-Win por Subcomunidad** contra el Censo CSV y genera el reporte **`02b_Comparativa_Antes_Despues_Consenso.md`**.
 3. **Linter Jurídico Bilingüe (`ES`/`CA`), Geométrico A4 y Reconciliador Cruzado (`lint_registral_cccat.py` + `audit_expediente_cruzado.py`)**.
 4. **Auditor de Tracto Sucesivo desde Notas Simples PDF (`audit_tracto_notas_simples.py`)**.
 5. **Motor de Calendario Registral Fecha a Fecha (`calendario_plazos_cccat.py`)**.
