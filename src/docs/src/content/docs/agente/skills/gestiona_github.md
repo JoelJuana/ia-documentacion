@@ -118,24 +118,37 @@ $res | Format-List
 Invoke-RestMethod -Uri "http://localhost:3000/api/git/api/branches/feature/nueva-funcionalidad" -Method Delete
 ```
 
-#### D. Gestionar Pull Requests (PRs)
-```powershell
-# Listar PRs abiertos y estado de checks de CI
-$pulls = Invoke-RestMethod -Uri "http://localhost:3000/api/git/api/pulls"
-$pulls | Select-Object number, title, headBranch, checkState | Format-Table
+#### D. Gestionar Pull Requests (PRs) y Comentarios de Revisión
+> **Regla crítica para `JoelJuana/proyectos_ia` (`IA_Proyectos`):** Nunca hagas push directo a `main` ni fusiones tus propios PRs. Trabaja siempre en ramas `antigravity/<tema-corto>`, integra `origin/main`, valida con linters y abre PR hacia `main` pasando `owner = "JoelJuana"` y `repo = "proyectos_ia"` directamente en la query o el body (sin mutar la configuración global). Si un PR de Claude Code (`auditoria/<ID>`) toca un documento en curso, comenta en ese PR usando `/comments` en lugar de sobrescribirlo.
 
-# Crear un Pull Request
+```powershell
+# Listar PRs abiertos (opcional: ?owner=JoelJuana&repo=proyectos_ia)
+$pulls = Invoke-RestMethod -Uri "http://localhost:3000/api/git/api/pulls?owner=JoelJuana&repo=proyectos_ia"
+$pulls | Select-Object number, title, headBranch, checkState, html_url | Format-Table
+
+# Crear un Pull Request hacia main
 $body = @{
-    title = "feat: añadir simulador financiero"
-    headBranch = "feature/nueva-funcionalidad"
+    owner = "JoelJuana"
+    repo = "proyectos_ia"
+    title = "feat(modulo): resumen claro del cambio"
+    headBranch = "antigravity/tema-corto"
     baseBranch = "main"
-    body = "Este PR incluye el simulador financiero integrado."
+    body = "## Qué cambia`n...`n`n## Por qué`n...`n`n## Validación`n..."
 } | ConvertTo-Json
 
-$res = Invoke-RestMethod -Uri "http://localhost:3000/api/git/api/pulls" -Method Post -Body $body -ContentType "application/json"
+$res = Invoke-RestMethod -Uri "http://localhost:3000/api/git/api/pulls" -Method Post -Body $body -ContentType "application/json; charset=utf-8"
 $res | Format-List
 
-# Fusionar (Merge) un Pull Request
+# Comentar en un Pull Request existente (ej. coordinación con Claude Code)
+$commentBody = @{
+    owner = "JoelJuana"
+    repo = "proyectos_ia"
+    body = "Observación técnica desde Antigravity: ..."
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri "http://localhost:3000/api/git/api/pulls/1/comments" -Method Post -Body $commentBody -ContentType "application/json; charset=utf-8"
+
+# Fusionar (Merge) un Pull Request (PROHIBIDO en JoelJuana/proyectos_ia salvo orden expresa: allí solo fusiona Joel)
 $body = @{
     commitTitle = "chore: merge branch feature/nueva-funcionalidad"
 } | ConvertTo-Json
