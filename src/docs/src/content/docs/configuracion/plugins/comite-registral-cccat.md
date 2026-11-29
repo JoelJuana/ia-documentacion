@@ -1,25 +1,26 @@
 ---
 title: Plugin "comite-registral-cccat"
-description: "Suite integral v2.3.1 (5 agentes expertos + 15 motores deterministas bilingües ES/CA) para Propiedad Horizontal en Cataluña: Sándwich de Doble Llave con 'Vecino Desconfiado' (auditor-consenso-vecinal + lint_friccion_vecinal.py con Matriz Win-Win, detector punitivo y Diff Diplomático + kit-consenso dinámico), 376 preceptos BOE + 17 resoluciones, cierre 1-clic desde Excel (--from-excel), Notas Simples vs Censo (art. 20 LH), derramas 0,00 € desvío, Modelo 600 ATC / monitorios 4+1 años y defensa STC 4/2014."
+description: "Suite integral v2.4.0 (6 agentes expertos incluido director-maquetacion-editorial + 15 motores deterministas bilingües ES/CA) para Propiedad Horizontal en Cataluña: Sándwich de Doble Llave con 'Vecino Desconfiado' (auditor-consenso-vecinal + lint_friccion_vecinal.py con auditoría de tipografía/márgenes, Matriz Win-Win y Diff Diplomático + kit-consenso dinámico), maquetación notarial A4 sin compresión (director-maquetacion-editorial), 376 preceptos BOE + 17 resoluciones, cierre 1-clic desde Excel (--from-excel), Notas Simples vs Censo (art. 20 LH), derramas 0,00 € desvío, Modelo 600 ATC / monitorios 4+1 años y defensa STC 4/2014."
 ---
 
 *   **Ruta en repositorio**: `IA_Configuracion/plugins/comite-registral-cccat/`
-*   **Versión**: `v2.3.1`
+*   **Versión**: `v2.4.0`
 *   **Estado**: Activo
 
 ---
 
-# Comité Registral, Consenso Vecinal, Fiscal ATC y Propiedad Horizontal CCCat (`comite-registral-cccat` v2.3.1)
+# Comité Registral, Consenso Vecinal, Maquetación Notarial, Fiscal ATC y PH CCCat (`comite-registral-cccat` v2.4.0)
 
-Plugin especializado de Antigravity (**Unanimity & Industrial End-to-End Edition · 5 Agentes Expertos**) para redactar, diplomar ante los vecinos, auditar, celebrar Asambleas y blindar en Notaría y Registro **Estatutos, Reglamentos, Convocatorias, Cartas Explicativas y Dossiers Q&A de Sala, Papeletas nominales, Mesas en Excel vivo (`.xlsx`), Actas bilingües (`ca`/`es`), Certificados, Minutas `.docx`, Modelos 600 ATC, Derramas complejas, Monitorios y Recursos Gubernativos (`DGDyEJ` / `DGSJFP`)** en Cataluña.
+Plugin especializado de Antigravity (**Unanimity, Print Quality & Industrial End-to-End Edition · 6 Agentes Expertos**) para redactar, diplomar ante los vecinos, maquetar con ergonomía notarial sin compresión, auditar, celebrar Asambleas y blindar en Notaría y Registro **Estatutos, Reglamentos, Convocatorias, Cartas Explicativas y Dossiers Q&A de Sala, Papeletas nominales, Mesas en Excel vivo (`.xlsx`), Actas bilingües (`ca`/`es`), Certificados, Minutas `.docx`, Modelos 600 ATC, Derramas complejas, Monitorios y Recursos Gubernativos (`DGDyEJ` / `DGSJFP`)** en Cataluña.
 
-## Los 5 Subagentes Especializados del Comité (`agents/`)
+## Los 6 Subagentes Especializados del Comité (`agents/`)
 
 1. **`redactor-notarial-cccat`**: Letrado y Oficial Mayor de Notaría en Cataluña (`ca`/`es`). Redacta, armoniza y sincroniza todas las piezas bajo `gestiona_editorial`.
-2. **`auditor-consenso-vecinal`** *(Nuevo en `v2.3`)*: Estratega de unanimidad y *"Vecino Desconfiado / Abogado del Minoritario"*. Detecta palabras gatillo, asimetrías o sensación de *"traje a medida"* y aplica diplomacia estatutaria (*Escudo económico primero → Facultad simétrica → Límite garantista*) para lograr unanimidad sin perder un ápice de inscribibilidad.
-3. **`registrador-calificador`**: Registrador de la Propiedad en Cataluña (*Abogado del Diablo Hipotecario*). Certifica en doble llave que cualquier versión diplomática siga siendo `100 %` inscribible, audita Notas Simples (`art. 20 LH`) y dirige recursos post-calificación (`STC 4/2014`).
-4. **`experto-fiscal-atc-catastro`**: Fiscalista inmobiliario y autonómico catalán (**ATC Modelo 600**, Libro VI del Código Tributario de Cataluña `DLeg 1/2024`, `art. 31.2 TRLITPAJD`, IVA obras, `Modelo 184` y Catastro `TRLCI`).
-5. **`abogado-administrador-comunidades`**: Letrado procesalista y Administrador de Fincas en Cataluña (monitorios con afección real `4+1` años `art. 553-5.1 CCCat`, impugnaciones `553-31`, pisos turísticos `HUT`, obras/fotovoltaica/VE `553-30.3` y mediación `Ley 15/2009`).
+2. **`auditor-consenso-vecinal`**: Estratega de unanimidad y *"Vecino Desconfiado / Abogado del Minoritario"*. Detecta palabras gatillo, asimetrías o sensación de *"traje a medida"* y aplica diplomacia estatutaria (*Escudo económico primero → Facultad simétrica → Límite garantista*) para lograr unanimidad sin perder un ápice de inscribibilidad.
+3. **`director-maquetacion-editorial`** *(Nuevo en `v2.4`)*: Guardián transversal de **Calidad Editorial, Ergonomía Senior, Márgenes de Protocolo Notarial/Registral y Eficiencia de Pliego Dúplex A4**. Veta cualquier compresión de fuente (`< 8.3 pt`) o márgenes (`< 13/16 mm` y `< 14.5/18 mm` en Notaría/Libro de Actas) y escala proactivamente el número óptimo de páginas (`2, 4, 6, 7, 8...`) bajo la regla suprema de *«Calidad por encima de techos artificiales»*.
+4. **`registrador-calificador`**: Registrador de la Propiedad en Cataluña (*Abogado del Diablo Hipotecario*). Certifica en doble llave que cualquier versión diplomática siga siendo `100 %` inscribible, audita Notas Simples (`art. 20 LH`) y dirige recursos post-calificación (`STC 4/2014`).
+5. **`experto-fiscal-atc-catastro`**: Fiscalista inmobiliario y autonómico catalán (**ATC Modelo 600**, Libro VI del Código Tributario de Cataluña `DLeg 1/2024`, `art. 31.2 TRLITPAJD`, IVA obras, `Modelo 184` y Catastro `TRLCI`).
+6. **`abogado-administrador-comunidades`**: Letrado procesalista y Administrador de Fincas en Cataluña (monitorios con afección real `4+1` años `art. 553-5.1 CCCat`, impugnaciones `553-31`, pisos turísticos `HUT`, obras/fotovoltaica/VE `553-30.3` y mediación `Ley 15/2009`).
 
 ## Arquitectura en Diez Capas Deterministas (`v2.3.0`)
 

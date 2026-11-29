@@ -63,13 +63,16 @@ Tanto la biblioteca interna de la skill (`presets/<nombre_preset>/`) como cada c
 
 Según el preset elegido, la paginación A4 sigue una de estas dos arquitecturas:
 
-### Modo A — Flujo Editorial Continuo (`oca_global` y `actas_comunidad`)
-1. **Protección granular a nivel de elemento**:
-   - Cada párrafo (`p`), elemento de lista (`li`), tabla (`.oca-table-wrapper`, `.tabla-fincas`) y caja (`.oca-callout`, `.acuerdo`, `.caja-resalte`) lleva `page-break-inside: avoid; break-inside: avoid;`.
+### Modo A — Flujo Editorial Continuo y Calidad Suprema sin Techos Artificiales (`oca_global` y `actas_comunidad`)
+1. **Regla de Oro Innegociable («Calidad, Legibilidad y Márgenes Físicos sobre Número de Páginas»)**:
+   - **Prohibido comprimir para encajar**: Nunca bajes el cuerpo de lectura por debajo de **`8.3 pt`** (óptimo **`8.5–9.0 pt`** en `Merriweather` y `9.5–10 pt` en `Arial`, con interlineado **`≥ 1.35`**) ni reduzcas los márgenes `@page` por debajo de **`13 mm` verticales / `16 mm` laterales** (**`14–15 mm` verticales y `17.5–18 mm` laterales** cuando el documento lleve cosido notarial, rúbrica hoja a hoja, sellos de Libro de Actas legalizado o legitimación de firmas) para forzar un techo fijo de páginas (`1`, `3`, `4`, etc.).
+   - **El número de páginas sigue al contenido (y a la lógica del Pliego Dúplex)**: Impreso a doble cara, **una cara impar (`3, 5, 7`) consume exactamente los mismos folios físicos que la par siguiente (`4, 6, 8`)**. Si un documento va apretado en `3` o `5` páginas, ábrelo proactivamente a `4` o `6` páginas; y si en el futuro el contenido requiere `7`, `8` o más páginas para mantener márgenes nobles y lectura cómoda para personas mayores, **escala el número de páginas y adviértelo proactivamente al usuario**.
+2. **Protección granular a nivel de elemento**:
+   - Cada elemento de lista (`li`), tabla (`.oca-table-wrapper`, `.tabla-fincas`) y caja (`.oca-callout`, `.acuerdo`, `.caja-resalte`, `.cierre-notarial`) lleva `page-break-inside: avoid; break-inside: avoid;`, y los párrafos extensos controlan viudas y huérfanas (`orphans: 3; widows: 3;`).
    - **Nunca** aplicar `break-inside: avoid` al `ul` completo: si la lista es larga salta entera y deja un hueco enorme en la página anterior. Si un bloque título + intro + lista corta debe ir unido, envolverlo en `.keep-together`.
    - Todos los títulos (`.oca-h1`, `.oca-h2`, `.punto-header`, `.titulo-seccion`, `.articulo-titulo`) llevan `page-break-after: avoid; break-after: avoid;` para no quedar nunca huérfanos al pie de página.
-2. **Ajuste del cierre**:
-   - Si la firma o diligencia final salta sola a una página extra, compactar primero el ritmo vertical (márgenes de secciones y listas) o condensar párrafos cortos, sin reducir la fuente por debajo del estándar del manual.
+3. **Equilibrio de la última cara**:
+   - Si solo quedan 3–4 líneas huérfanas en una cara nueva, ajusta suavemente el ritmo vertical sin vulnerar jamás los suelos de márgenes (`≥ 13/16 mm`) ni de fuente (`≥ 8.3 pt`); si supera el ~30 % de ocupación o tiene entidad propia, abre con holgura para que todas las caras queden armónicas.
 
 ### Modo B — Hoja-Bloque de Ocupación 100 % A4 (`dossier_financiero` y fichas técnicas)
 1. **Cada página es un contenedor `<section class="hoja-a4">`**:
@@ -110,9 +113,9 @@ Validadas en la actualización estatutaria y documental de la **Comunidad Genera
    - **Comunidad de Propietarios de Aparcamientos (`17,519 %`)**: Presidente, **D. Josep Pujol**.
    - **Comunidad de Propietarios de Locales (`14,064 %`)**: Presidenta, **D.ª Judith Pell**.
    - **Comunidad de Propietarios de Almacenes (`6,335 %`)**: Presidente, **D. Joel Juana Teixidor** (`D.N.I. 40.368.592-G`, cotitular registral de la finca `18.908`), quien ejerce el cargo de **Presidente de la Comunidad General** (y administración interna sin remuneración, manteniéndose diferenciados Presidencia y Secretaría conforme al art. 553-15.1 CCCat tras la Ley 5/2015).
-2. **Estándar Monocromo Notarial y Registral (`#111827`) y compacidad en 1 página A4**:
+2. **Estándar Monocromo Notarial y Registral (`#111827`), Ergonomía Senior y Pliego Dúplex Natural**:
    - En documentos oficiales (Estatutos, Convocatorias, Actas de reunión y Certificados para Notaría y Registro), usar exclusivamente escala monocroma (`#111827` títulos y filetes, `#1F2937` cuerpo, `#4B5563` subtítulos, sin cajas azules ni colores naranjas en `.docx`).
-   - Las **Convocatorias**, **Actas de reuniones ordinarias/concretas** y **Certificados para Notaría y Registro** deben maquetarse para caber en **1 sola página A4** (en las Actas, pasar directamente a `ACUERDOS ADOPTADOS` sin repetir un bloque previo de Orden del Día).
+   - **Calidad y márgenes físicos por encima de cualquier límite de páginas**: Queda abolida la antigua compresión forzada en `1` o `4` páginas. Los Estatutos, Actas de Asamblea/Junta y Certificados Notariales deben maquetarse con **cuerpo cómodo (`8.4–8.8 pt` en `Merriweather`, interlineado `1.36–1.42`)**, **márgenes generosos para cosido notarial, sellos del Libro de Actas y rúbricas (`13.5–15 mm` verticales y `17–18 mm` laterales)** y **espacio real para firmas manuscritas y cajetines de legitimación notarial (`24–32 pt`)**, ocupando las páginas naturales que requieran (priorizando pares dúplex `2`, `4`, `6`, `8`... para aprovechar al 100 % los folios impresos a doble cara, o `7+` si el contenido lo demanda). En las Actas, pasar directamente a `ACUERDOS ADOPTADOS` sin repetir bloques redundantes de Orden del Día por limpieza estructural, nunca por asfixia visual.
 3. **Convocatorias y Notificaciones (arts. 553-21 a 553-24 y 553-26 CCCat)**:
    - **Única convocatoria y hora**: En Cataluña rige única convocatoria sin quórum mínimo (art. 553-23 CCCat). En la Convocatoria / Orden del Día solo se indica la **hora de inicio** (la hora de finalización solo consta en el Acta) y nunca se predetermina en el Orden del Día el nombre del candidato a elegir.
    - **Régimen de acuerdos (art. 553-26 CCCat)**: Citar genéricamente *«conforme al régimen de acuerdos del artículo 553-26 del Código Civil de Cataluña»* (sin encasillarse entre unanimidad o 4/5 partes) para que el silencio positivo de los ausentes durante 1 mes (art. 553-26.3 CCCat) sirva tanto para unanimidad (553-26.1) como para 4/5 (553-26.2).
@@ -154,16 +157,16 @@ Validadas en la actualización estatutaria y documental de la **Comunidad Genera
 Ejecutar a continuación el CLI Node.js `build_editorial.js` para:
 1. Renderizar el PDF A4 vectorial con Microsoft Edge Headless.
 2. Inyectar automáticamente **Marcadores/Índice interactivo PDF (Outlines/TOC)** y metadatos corporativos mediante `postprocess-pdf.py`.
-3. Ejecutar **QA geométrico** por página (`%` de ocupación útil, detección de recortes por `overflow: hidden` en `.hoja-a4` y alerta de firmas huérfanas en flujo continuo).
-4. Generar las capturas de verificación en `preview/page_1.png`, `preview/page_2.png`, etc. y verificar `--max-pages <N>`.
+3. Ejecutar el **Guardián de Calidad Editorial y QA geométrico** por página (`%` de ocupación útil, auditoría de márgenes físicos `@page` en `mm`, verificación de tamaño de cuerpo e interlineado, paridad de pliego dúplex, detección de recortes en `.hoja-a4` y cierres huérfanos).
+4. Generar las capturas de verificación en `preview/page_1.png`, `preview/page_2.png`, etc. y evaluar la extensión orientativa si se indica `--max-pages <N>`.
 5. Exportar automáticamente el archivo **Word (`.docx`)** (`export-oca-docx.py`, `export-comunidad-docx.py`, `export-dossier-docx.py`).
 6. Actualizar `editorial.meta.json` y regenerar automáticamente `docs/editorial/catalog.js` para el visor interactivo.
 
 ```powershell
-node "C:\Users\jjtei\.gemini\config\skills\gestiona_editorial\scripts\build_editorial.js" "C:\ruta\a\la\carpeta\documento.html" --max-pages 2
+node "C:\Users\jjtei\.gemini\config\skills\gestiona_editorial\scripts\build_editorial.js" "C:\ruta\a\la\carpeta\documento.html"
 ```
 * Opciones soportadas por `build_editorial.js`:
-  - `--max-pages <N>`: Verifica que el PDF resultante no supere `N` páginas; si las supera, muestra una alerta indicando qué página revisar.
+  - `--max-pages <N>`: Indicador orientativo de extensión (estricto solo en láminas `.hoja-a4` de Modo B). En flujo continuo (Modo A), **jamás comprimir márgenes (`<13 mm`) ni fuente (`<8.3 pt`) para obedecerlo**: si el documento requiere más páginas para leerse con máxima calidad, se amplía el objetivo y se informa proactivamente al usuario.
   - `--pdf <ruta.pdf>`: Personaliza el nombre o ruta del archivo PDF (y DOCX) de salida.
   - `--data <datos.json>`: Actualiza nodos HTML con atributo `data-bind="clave"` antes de compilar (puente con simuladores).
   - `--dpi <N>`: Resolución de las capturas PNG en `preview/` (por defecto `130`).
