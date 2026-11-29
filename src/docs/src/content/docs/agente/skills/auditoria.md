@@ -18,7 +18,7 @@ Toda auditoría o mejora descubierta —sea en un documento de `IA_Proyectos`, e
 | Ámbito auditado / mejorado | Repositorio GitHub | Clon de Claude Code | Copia de Antigravity |
 |---|---|---|---|
 | Proyectos, dossieres, estatutos, presentaciones | `JoelJuana/proyectos_ia` | `IA_Claude\_repos\proyectos_ia` | `Desktop\IA_Proyectos` |
-| Skills, reglas, identidades, comités y linters | `JoelJuana/gemini-agent-config` | `IA_Claude\_repos\ia-configuracion` | `Desktop\IA_Configuracion` |
+| Skills, reglas, identidades, comités y linters | `JoelJuana/ia-configuracion` | `IA_Claude\_repos\ia-configuracion` | `Desktop\IA_Configuracion` |
 | Microservicios locales y Gateway/RAG | `JoelJuana/ia-infraestructura` | `IA_Claude\_repos\ia-infraestructura` | `Desktop\IA_Infraestructura` |
 
 *(Los borradores temporales de análisis previos al PR pueden apoyarse en `IA_Claude\_borradores\`, pero el entregable oficial viaja siempre al repositorio correspondiente).*

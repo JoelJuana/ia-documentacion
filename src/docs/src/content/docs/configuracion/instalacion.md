@@ -6,7 +6,7 @@ description: Script de instalación y setup del entorno de los agentes.
 El script `install.ps1` permite realizar la instalación y despliegue del repositorio de configuración de agentes de forma local en la máquina de desarrollo.
 
 ```powershell
-﻿<#
+<#
 .SYNOPSIS
     Instala o sincroniza la configuración del agente Gemini desde GitHub.
 .DESCRIPTION
@@ -14,7 +14,7 @@ El script `install.ps1` permite realizar la instalación y despliegue del reposi
     en la ubicación correcta del sistema. Si ya existe configuración previa,
     ofrece opciones para fusionar o reemplazar.
 .NOTES
-    Repositorio: https://github.com/JoelJuana/gemini-agent-config
+    Repositorio: https://github.com/JoelJuana/ia-configuracion
     Autor: Joel Juana
 #>
 
@@ -22,7 +22,7 @@ param(
     [switch]$Force  # Fuerza el reemplazo sin preguntar
 )
 
-$RepoUrl = "https://github.com/JoelJuana/gemini-agent-config.git"
+$RepoUrl = "https://github.com/JoelJuana/ia-configuracion.git"
 $TargetDir = Join-Path $env:USERPROFILE ".gemini\config"
 $BackupDir = Join-Path $env:USERPROFILE ".gemini\config_backup_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
 

@@ -55,7 +55,7 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\IA_Configurac
 
 ### 3. Reconstruir todo el ecosistema desde cero en un portátil nuevo
 ```powershell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/JoelJuana/gemini-agent-config/main/scripts/restore-ecosystem.ps1" -OutFile "$env:TEMP\restore-ecosystem.ps1"
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/JoelJuana/ia-configuracion/main/scripts/restore-ecosystem.ps1" -OutFile "$env:TEMP\restore-ecosystem.ps1"
 powershell -ExecutionPolicy Bypass -File "$env:TEMP\restore-ecosystem.ps1" -VaultPath "C:\Ruta\ecosystem-secrets.vault.enc"
 ```
 
@@ -64,14 +64,14 @@ powershell -ExecutionPolicy Bypass -File "$env:TEMP\restore-ecosystem.ps1" -Vaul
 ### Opción 1: Clonado directo (equipo limpio sin configuración previa)
 
 ```powershell
-git clone https://github.com/JoelJuana/gemini-agent-config.git "$env:USERPROFILE\.gemini\config"
+git clone https://github.com/JoelJuana/ia-configuracion.git "$env:USERPROFILE\.gemini\config"
 ```
 
 ### Opción 2: Usar el script de instalación (equipo con configuración existente)
 
 ```powershell
 # 1. Descargar el script
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/JoelJuana/gemini-agent-config/main/install.ps1" -OutFile "$env:TEMP\install-gemini-config.ps1"
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/JoelJuana/ia-configuracion/main/install.ps1" -OutFile "$env:TEMP\install-gemini-config.ps1"
 
 # 2. Ejecutar
 powershell -ExecutionPolicy Bypass -File "$env:TEMP\install-gemini-config.ps1"
