@@ -16,15 +16,20 @@ Estas son directrices que debes seguir obligatoriamente cuando edites código en
 *   Cada vez que termines una tarea que implique crear, modificar o eliminar código o documentos, **sube los cambios en una rama propia, abre un Pull Request, verifica el check automático y promuévelo**:
     ```bash
     git fetch origin
-    gh pr list --repo JoelJuana/proyectos_ia            # comprobar que no choque con un PR abierto de Claude
+    npm run solapes -- --rutas "<carpeta del documento>" # ANTES de empezar: ¿hay un PR abierto sobre esto?
     git switch -c antigravity/<tema-corto> origin/main   # al empezar la tarea
     git add <archivos-de-la-tarea>
     git commit -m "<mensaje-convencional>"
     git merge origin/main                               # integrar y volver a validar (linters / --no-catalog)
     git push -u origin antigravity/<tema-corto>
-    gh pr create --repo JoelJuana/proyectos_ia ...      # abrir PR hacia main
+    gh pr create --repo JoelJuana/proyectos_ia ...      # abrir PR hacia main (Draft PR temprano si la tarea es larga)
     ```
-*   **Aprobación sin frenar a Joel:** Tanto **Antigravity** como **Claude Code** (además de Joel) pueden aprobar y fusionar PRs (`gh pr merge <n> --repo JoelJuana/proyectos_ia --merge --delete-branch`) una vez que el PR esté limpio (`MERGEABLE`), con linters a `0` errores y el check `validate-pr.yml` en `pass` (preferentemente en revisión cruzada cuando ambos trabajen sobre el mismo expediente). Tras cualquier merge en `main`, ejecuta `npm run after-merge`.
+*   **Aprobación sin frenar a Joel:** Tanto **Antigravity** como **Claude Code** (además de Joel) pueden aprobar y fusionar PRs, siempre con `npm run merge-pr -- <n> --sync`. El script solo fusiona con el PR sin conflictos, los checks en verde y la rama **al día con `main`**; avisa a los PRs que solapan y encadena `after-merge`. Los linters del dominio deben dar `0` errores sobre la rama integrada; es preferible la revisión cruzada cuando ambos trabajan sobre el mismo expediente.
+*   **Trabajo simultáneo y sincronización:** cumple `docs/COLABORACION.md` §3 bis y §4 bis.
+    - `after-merge` omite las carpetas con trabajo en curso, sin cambiar de rama ni tocar nada.
+    - Quien deja una carpeta OCUPADA relanza `npm run after-merge` al terminar.
+    - Si dos PRs tocan el mismo archivo, gana el primero que está listo; el segundo integra `origin/main` y revalida.
+    - Nunca borres, muevas ni reorganices las carpetas de trabajo de Claude (`~/.claude/workspaces/`) sin pedirlo antes por PR o a Joel: un clon puede tener una rama a medio subir.
 
 ## 2. Convención de Commits (Conventional Commits)
 *   Todos los commits deben seguir el estándar convencional:
