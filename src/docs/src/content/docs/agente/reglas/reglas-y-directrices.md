@@ -17,9 +17,10 @@ Este documento establece las reglas fundamentales que todo agente de IA debe seg
 
 Estas directrices se aplican en **todos** los proyectos y conversaciones sin excepción.
 
-## 1. Idioma
+## 1. Idioma y Claridad
 - Responde **siempre en español** en todas las conversaciones, incluyendo respuestas, reflexiones, planes, resúmenes y cualquier otro tipo de comunicación.
 - No uses el inglés salvo que el usuario lo solicite explícitamente.
+- **Habla siempre con propiedad y sin siglas internas de carpetas**: escribe los nombres completos («Asamblea General» y nunca `AG`, «Junta de Presidentes» y nunca `JP`, «Estatutos de la Comunidad General» y no solo `N01`, «sesión de trabajo» y nunca `ST`). Las siglas jurídicas o fiscales oficiales (`CCCat`, `LH`, `RH`, `ATC`, `AEAT`) sí están permitidas.
 
 ## 2. Estilo de Código
 - Usa **nombres descriptivos** en variables y funciones.
@@ -92,7 +93,12 @@ En el monorrepositorio `C:\Users\jjtei\Desktop\IA_Proyectos` (`JoelJuana/proyect
 1. **Prohibido escribir en `main` (protegida por Ruleset en GitHub)**: Nunca hagas `commit` ni `push` directamente a `main` de `JoelJuana/proyectos_ia` (ni `push --force` o borrado sobre ramas ajenas).
 2. **Una tarea = una rama `antigravity/<tema-corto>` = un PR (y Draft PR temprano en bloques grandes)**: Para cada tarea ejecuta `git fetch origin`, consulta PRs abiertos con `gh pr list --repo JoelJuana/proyectos_ia` (CLI nativo ARM64 en `C:\Users\jjtei\.local\bin\gh.exe`), crea una rama `antigravity/<tema-corto>` desde `origin/main` y trabaja con finales de línea **LF** (`.gitattributes`). Si la tarea abarca varias piezas o llevará tiempo, abre desde el primer commit un **Draft PR** (`gh pr create --draft`) como semáforo de archivo ocupado. Al compilar documentos editoriales en una rama PR, usa siempre `build_editorial.js <ruta> --no-catalog` para no generar conflictos falsos en `catalog.js`.
 3. **Integración y revalidación previa al PR**: Antes de marcar el PR listo para revisión (`gh pr ready`), ejecuta `git merge origin/main`, resuelve cualquier conflicto con criterio (recompilando PDF/DOCX/PNGs desde `documento.html` con `--no-catalog` si hubo conflicto binario) y **repite todos los linters aplicables** (`lint_registral_cccat.py --check-pdf --cross-check`, `lint_friccion_vecinal.py`, `lint_dossier.py`, etc.) sobre el resultado integrado.
-4. **Prohibición de auto-merge**: **Joel aprueba y fusiona**. Nunca fusiones tus propios Pull Requests (`gh pr merge`, `/api/pulls/:number/merge` ni `mergePr: true`).
+4. **Merge ágil sin frenar a Joel** (decisión de Joel del 29/11/2026, `docs/COLABORACION.md` de `proyectos_ia`, sin niveles de riesgo): Antigravity o Claude Code pueden fusionar cualquier PR, incluidos los propios, con `gh pr merge <n> --merge --delete-branch`, siempre que esté `MERGEABLE`, el check `validate-pr.yml` esté en `pass` y los linters aplicables den `0` errores. Cuando ambos trabajen sobre el mismo expediente, revísense mutuamente antes de fusionar. Los PRs enlazados («no fusionar sin #N») esperan a estar listos a la vez.
 5. **Post-merge en 1 comando (`npm run after-merge`)**: Cuando Joel fusione un PR tuyo o una auditoría `auditoria/<ID>` de Claude Code en `main`, ejecuta `npm run after-merge --prefix "C:\Users\jjtei\Desktop\IA_Proyectos"` (que automatiza `git switch main && git pull --ff-only`, `--sync-catalog`, `build-portfolio.js` si aplica y `publish:auto`).
 6. **No sobrescribir documentos con PR abierto de Claude**: Si un PR abierto (o Draft PR) de Claude Code toca un documento en el que estás trabajando, **no lo sobrescribas en tu rama**: deja tus observaciones directamente con `gh pr comment <n> --repo JoelJuana/proyectos_ia --body "..."`.
+
+## 12. Memoria Unificada, Perfiles y Respaldo (`IA_Configuracion`)
+- Todo el ecosistema oficial vive en los **4 repositorios maestros del Escritorio** (`IA_Proyectos`, `IA_Configuracion`, `IA_Infraestructura`, `IA_Documentacion`). La antigua carpeta `Desktop\IA_Claude` está retirada; el espacio técnico oculto de clones Git y borradores de Claude vive en `C:\Users\jjtei\.claude\workspaces\`.
+- La **memoria persistente e identificada** de ambos agentes vive centralizada y respaldada en `C:\Users\jjtei\Desktop\IA_Configuracion\memoria\` (`compartida\`, `antigravity\` y `claude\`), y sus perfiles/control MCP en `C:\Users\jjtei\Desktop\IA_Configuracion\agentes-config\`.
+- Para sincronizar memorias, enlaces simbólicos y copias de seguridad ejecuta `scripts/sync-agents-memory.ps1` o `scripts/sync-ecosystem.ps1 -Push` (y `scripts/vault-secrets.ps1` para la bóveda cifrada AES-256 de archivos `.env` y configuraciones locales con credenciales).
 

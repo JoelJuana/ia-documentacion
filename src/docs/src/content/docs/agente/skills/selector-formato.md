@@ -45,4 +45,4 @@ Antes de crear o maquetar cualquier documento, presentación, informe, plantilla
 ## Ubicación oficial de entregables (4 Pilares)
 
 - Todos los entregables definitivos de clientes o proyectos viven en **`IA_Proyectos`** (`docs/editorial/<Ámbito>/` o `apps/`), subidos siempre mediante **rama + Pull Request** a `JoelJuana/proyectos_ia`.
-- Antigravity trabaja en `C:\Users\jjtei\Desktop\IA_Proyectos`; Claude Code trabaja en su clon `C:\Users\jjtei\Desktop\IA_Claude\_repos\proyectos_ia` (usando `IA_Claude\_borradores\` solo para pruebas efímeras no definitivas).
+- Antigravity trabaja en `C:\Users\jjtei\Desktop\IA_Proyectos`; Claude Code trabaja en su clon `C:\Users\jjtei\.claude\workspaces\_repos\proyectos_ia` (usando `C:\Users\jjtei\.claude\workspaces\_borradores\` solo para pruebas efímeras no definitivas).

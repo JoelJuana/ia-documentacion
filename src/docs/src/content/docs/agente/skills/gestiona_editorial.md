@@ -166,7 +166,7 @@ Ejecutar a continuación el CLI Node.js `build_editorial.js` para:
 node "C:\Users\jjtei\.gemini\config\skills\gestiona_editorial\scripts\build_editorial.js" "C:\ruta\a\la\carpeta\documento.html" --no-catalog
 ```
 * Opciones soportadas por `build_editorial.js`:
-  - `--no-catalog`: **Obligatorio al compilar dentro de ramas PR (`antigravity/*` o `auditoria/*`)**. Actualiza PDF, DOCX, `preview/*.png` y `editorial.meta.json` del documento (funcionando también en clones aislados como `IA_Claude\_repos\proyectos_ia`), pero **omite** reescribir `docs/editorial/catalog.js` y `README.md` globales para evitar conflictos entre Pull Requests paralelos.
+  - `--no-catalog`: **Obligatorio al compilar dentro de ramas PR (`antigravity/*` o `auditoria/*`)**. Actualiza PDF, DOCX, `preview/*.png` y `editorial.meta.json` del documento (funcionando también en clones aislados como `~/.claude/workspaces/_repos/proyectos_ia`), pero **omite** reescribir `docs/editorial/catalog.js` y `README.md` globales para evitar conflictos entre Pull Requests paralelos.
   - `--max-pages <N>`: Indicador orientativo de extensión (estricto solo en láminas `.hoja-a4` de Modo B). En flujo continuo (Modo A), **jamás comprimir márgenes (`<13 mm`) ni fuente (`<8.3 pt`) para obedecerlo**: si el documento requiere más páginas para leerse con máxima calidad, se amplía el objetivo y se informa proactivamente al usuario.
   - `--pdf <ruta.pdf>`: Personaliza el nombre o ruta del archivo PDF (y DOCX) de salida.
   - `--data <datos.json>`: Actualiza nodos HTML con atributo `data-bind="clave"` antes de compilar (puente con simuladores).

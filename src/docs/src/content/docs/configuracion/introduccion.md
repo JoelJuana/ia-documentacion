@@ -7,35 +7,40 @@ description: Guía de introducción técnica al repositorio de configuración de
 
 ---
 
-# Gemini Agent Config — Backup de Configuración
+# IA_Configuracion — Cerebro Único, Skills y Backup de Agentes (`Antigravity` + `Claude`)
 
-Repositorio privado que almacena las **skills (habilidades)**, **plugins** y **reglas globales** del agente de IA Gemini/Antigravity.
+Repositorio privado (`JoelJuana/ia-configuracion`) que centraliza, identifica y respalda en GitHub las **skills**, **plugins / comités de agentes expertos**, **reglas globales**, **perímetro MCP** y la **memoria aprendida** tanto de **Antigravity** (`~/.gemini`) como de **Claude** (`~/.claude` y `%APPDATA%\Claude`).
 
 ## Estructura
 
-```
-├── AGENTS.md          → Reglas globales de comportamiento del agente
-├── install.ps1        → Script de instalación automática en equipos nuevos
-├── scripts/           → Continuidad de negocio, bóveda cifrada AES-256 y DR
-│   ├── sync-ecosystem.ps1    → Auditor anti-fugas y sincronización de los 4 pilares
-│   ├── vault-secrets.ps1     → Bóveda cifrada AES-256 + HMAC para archivos .env y credenciales
-│   └── restore-ecosystem.ps1 → Reconstrucción completa del entorno en portátil nuevo (ARM64)
-├── proyectos-reglas/  → Reglas específicas por proyecto
-├── skills/            → Habilidades personalizadas del agente
-│   ├── crea_proyecto/
-│   ├── gestiona_dominios/
-│   ├── gestiona_fierbase/
-│   └── ...
-└── plugins/           → Plugins activos que extienden las capacidades del agente
-    ├── auto-documenter/
-    ├── auto-previewer/
-    ├── chrome-devtools-plugin/
-    └── ...
+```text
+├── AGENTS.md                 → Reglas globales transversales del ecosistema
+├── memoria/                  → Memoria unificada, identificada y respaldada en GitHub
+│   ├── compartida/           → Preferencias de Joel y contexto común para AMBOS agentes
+│   ├── antigravity/          → Espejo sincronizado con ~/.gemini/antigravity/knowledge
+│   └── claude/               → Destino enlazado (Junction) desde ~/.claude/projects/*/memory
+├── agentes-config/           → Configuración específica y motor de control por agente
+│   ├── antigravity/          → GEMINI.md + plantilla MCP limpia
+│   └── claude/               → CLAUDE.md + REGLAS_CLAUDE.md + control/ (MCPs filesystem y ecosistema)
+├── skills/                   → Habilidades compartidas por Antigravity y Claude
+├── plugins/                  → Comités de agentes expertos (Registral CCCat y Dossier Bancario)
+├── proyectos-reglas/         → Reglas específicas por proyecto
+├── scripts/                  → Sincronización de memoria, continuidad de negocio y bóveda AES-256
+│   ├── sync-agents-memory.ps1 → Enlaza memorias, reglas, skills y MCPs en ~/.gemini y ~/.claude
+│   ├── sync-ecosystem.ps1     → Sincroniza memorias + escáner anti-fugas + respaldo en GitHub
+│   ├── vault-secrets.ps1      → Bóveda cifrada AES-256 + HMAC para .env y credenciales locales
+│   └── restore-ecosystem.ps1  → Reconstrucción integral en portátil nuevo (Windows ARM64)
+└── install.ps1               → Instalador automático de ~/.gemini/config
 ```
 
-## Continuidad de Negocio (Anti-Pérdida de Portátil)
+## Comandos Clave de Memoria y Copia de Seguridad
 
-### 1. Verificar y sincronizar los 4 repositorios con escaneo de secretos
+### 1. Sincronizar memorias y enlaces locales (`Antigravity` `IA_Configuracion` `Claude`)
+```powershell
+powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\IA_Configuracion\scripts\sync-agents-memory.ps1"
+```
+
+### 2. Auditar estado y subir copia de seguridad completa a GitHub (4 Pilares + Memorias)
 ```powershell
 # Solo auditar estado y seguridad de remotos
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\IA_Configuracion\scripts\sync-ecosystem.ps1"
@@ -44,60 +49,29 @@ powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\IA_Configurac
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\IA_Configuracion\scripts\sync-ecosystem.ps1" -Push
 ```
 
-### 2. Exportar / Restaurar Bóveda Cifrada de `.env` y credenciales (AES-256)
+### 3. Bóveda Cifrada AES-256 para `.env` y credenciales locales (`mcp_config.json`, `.credentials.json`)
 ```powershell
-# Ver inventario de archivos sensibles locales (sin mostrar su contenido)
+# Ver inventario de archivos sensibles locales (no subidos nunca en texto plano a GitHub)
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\IA_Configuracion\scripts\vault-secrets.ps1" -Action Inventory
 
-# Generar archivo cifrado .vault.enc (seguro para subir a Google Drive)
+# Exportar bóveda cifrada .vault.enc segura para guardar en Google Drive o USB
 powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\IA_Configuracion\scripts\vault-secrets.ps1" -Action Export
 ```
 
-### 3. Reconstruir todo el ecosistema desde cero en un portátil nuevo
+### 4. Verificar perímetro MCP y motores de Claude Desktop
+```powershell
+node "$env:USERPROFILE\Desktop\IA_Configuracion\agentes-config\claude\control\control.mjs" status
+node "$env:USERPROFILE\Desktop\IA_Configuracion\agentes-config\claude\control\control.mjs" test
+```
+
+### 5. Reconstruir todo el ecosistema desde cero en un portátil nuevo
 ```powershell
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/JoelJuana/ia-configuracion/main/scripts/restore-ecosystem.ps1" -OutFile "$env:TEMP\restore-ecosystem.ps1"
 powershell -ExecutionPolicy Bypass -File "$env:TEMP\restore-ecosystem.ps1" -VaultPath "C:\Ruta\ecosystem-secrets.vault.enc"
 ```
 
-## Instalación en un equipo nuevo
+## Seguridad (Política de Lista Blanca en `.gitignore`)
 
-### Opción 1: Clonado directo (equipo limpio sin configuración previa)
-
-```powershell
-git clone https://github.com/JoelJuana/ia-configuracion.git "$env:USERPROFILE\.gemini\config"
-```
-
-### Opción 2: Usar el script de instalación (equipo con configuración existente)
-
-```powershell
-# 1. Descargar el script
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/JoelJuana/ia-configuracion/main/install.ps1" -OutFile "$env:TEMP\install-gemini-config.ps1"
-
-# 2. Ejecutar
-powershell -ExecutionPolicy Bypass -File "$env:TEMP\install-gemini-config.ps1"
-```
-
-## Mantener actualizado
-
-Después de modificar skills o plugins localmente:
-
-```powershell
-cd "$env:USERPROFILE\.gemini\config"
-git add .
-git commit -m "feat(skills): descripción del cambio"
-git push origin main
-```
-
-## Seguridad
-
-Este repositorio usa una política de **lista blanca** en `.gitignore`. Solo se suben:
-- `skills/` y `plugins/` (habilidades y extensiones)
-- `AGENTS.md` (reglas globales)
-- `README.md` e `install.ps1` (documentación y utilidades)
-
-**No se suben nunca:** `config.json`, `mcp_config.json`, `projects/`, `sidecars/` ni ningún archivo con credenciales o rutas locales del sistema.
-
-## Autor
-
-Joel Juana — [@JoelJuana](https://github.com/JoelJuana)
+Solo se versionan archivos explícitamente permitidos (`skills/`, `plugins/`, `memoria/`, `agentes-config/`, `proyectos-reglas/`, `scripts/`, `AGENTS.md`, `README.md`, `install.ps1`).  
+**Nunca se suben en texto plano:** `config.json`, `mcp_config.json`, `claude_desktop_config.json`, `.credentials.json`, archivos `.env`, bases SQLite ni logs locales.
 
