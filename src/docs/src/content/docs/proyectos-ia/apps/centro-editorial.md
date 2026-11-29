@@ -94,7 +94,7 @@ docs/editorial/
 | **`seat_124_taller`** | **SEAT 124 FL** | Rojo SEAT `#C8102E` · Carbón `#111827` · Ámbar Bosch `#D97706` | `Barlow Condensed` + `IBM Plex Sans` + `JetBrains Mono` | 1. **Manual Eléctrico y Fichas de Circuito SVG**<br>*(Alta densidad técnica + DIN 72552 · 30 Hojas)* |
 
 <!-- AUTO-EDITORIAL-STATS:START -->
-> **Estado actual del catálogo editorial:** **26 documentos activos** (**104 páginas A4** y **24 archivos Word `.docx`**) — Compra Farmacia: **1** · Ramón Turró: **1** · OCA Global: **3** · CP Mercat Devesa: **20** · SEAT 124 FL: **1**.
+> **Estado actual del catálogo editorial:** **26 documentos activos** (**105 páginas A4** y **24 archivos Word `.docx`**) — Compra Farmacia: **1** · Ramón Turró: **1** · OCA Global: **3** · CP Mercat Devesa: **20** · SEAT 124 FL: **1**.
 <!-- AUTO-EDITORIAL-STATS:END -->
 
 ---
@@ -122,7 +122,7 @@ Cada carpeta de documento incluye un archivo ligero **`editorial.meta.json`** qu
 
 ## Catálogo Vivo de Publicaciones A4 (26 Documentos)
 
-Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/catalog.js` (última compilación editorial: `2026-11-28` · **104 páginas A4** vectoriales · **24 exportaciones Word**):
+Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/catalog.js` (última compilación editorial: `2026-11-29` · **105 páginas A4** vectoriales · **24 exportaciones Word**):
 
 | Cliente / Ámbito | Título del Documento | Preset | Extensión y Formatos | Estado | Compilado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -132,7 +132,7 @@ Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/cata
 | **OCA Global** | Protocolo y Checklist de Due Diligence Técnica: Álabe Ingenieros (Fase 2) | `oca_global` | 2 págs. (PDF + DOCX) | Protocolo Fase 2 | 2026-11-10 |
 | **OCA Global** | Pressupost 2026/2027 · OCA Global | `oca_global` | 1 págs. (PDF + HTML) | Esborrany base | 2026-11-27 |
 | **CP Mercat Devesa** | N00 · Título Modificativo y Estatutos Originarios de 1984 (Escritura 3.093) y Expediente Municipal (1983–1994) | `actas_comunidad` | 5 págs. (PDF + DOCX) | Antecedente 1984 (A sustituir por N01) | 2026-11-22 |
-| **CP Mercat Devesa** | N01 · Estatutos de la Comunidad General del Mercado de la Devesa (Texto Refundido) | `actas_comunidad` | 4 págs. (PDF + DOCX) | Texto Definitivo | 2026-11-28 |
+| **CP Mercat Devesa** | N01 · Estatutos de la Comunidad General del Mercado de la Devesa (Texto Refundido) | `actas_comunidad` | 5 págs. (PDF + DOCX) | Texto Definitivo | 2026-11-29 |
 | **CP Mercat Devesa** | N02-ALM · Proyecto de Estatutos Particulares de la Comunidad de Propietarios de Almacenes (Sustitución Apartado C de 1984) | `actas_comunidad` | 3 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-11-28 |
 | **CP Mercat Devesa** | N03-PAR · Proyecto de Estatutos Particulares de la Comunidad de Propietarios de Paradas (Sustitución Apartado B de 1984) | `actas_comunidad` | 3 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-11-28 |
 | **CP Mercat Devesa** | N04-LOC · Proyecto de Estatutos Particulares de la Comunidad de Propietarios de Locales (Regulación Estatutaria Propia) | `actas_comunidad` | 3 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-11-28 |
@@ -150,6 +150,6 @@ Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/cata
 | **CP Mercat Devesa** | ST-2026-11-21 · Censo Maestro Registral, Catastral y Conciliación de Cuotas (153 Entidades) | `actas_comunidad` | 6 págs. (PDF + DOCX) | Vigente | 2026-11-28 |
 | **CP Mercat Devesa** | ST-2026-11-21-B · Radiografía Arquitectónica-Registral del Edificio por Plantas y Auditoría de Discrepancias | `actas_comunidad` | 6 págs. (PDF + DOCX) | Vigente | 2026-11-28 |
 | **CP Mercat Devesa** | ST-2026-11-21-C · Auditoría de Proyectos (COAC y Actividades), Atlas de 23 Planos 1:50 y Licencias Municipales (1983–1985) | `actas_comunidad` | 6 págs. (PDF + DOCX) | Vigente | 2026-11-25 |
-| **CP Mercat Devesa** | ST-2026-11-24 · Estrategia y Protocolo Operativo de Blindaje Registral (Controles Extrínsecos y Plantilla para Administradores) | `actas_comunidad` | 2 págs. (PDF + DOCX) | Vigente | 2026-11-28 |
+| **CP Mercat Devesa** | ST-2026-11-24 · Estrategia y Protocolo Operativo de Blindaje Registral (Controles Extrínsecos y Plantilla para Administradores) | `actas_comunidad` | 2 págs. (PDF + DOCX) | Vigente | 2026-11-29 |
 | **SEAT 124 FL** | Manual de Instalación Eléctrica SEAT 124 FL (1430 / 1600 Biárbol) | `seat_124_taller` | 30 págs. (PDF + HTML) | Edición Taller (30 Hojas) | 2026-11-10 |
 
