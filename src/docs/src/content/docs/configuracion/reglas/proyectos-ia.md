@@ -15,20 +15,17 @@ Estas son directrices que debes seguir obligatoriamente cuando edites código en
 *   **Acuerdo de trabajo obligatorio:** `docs/COLABORACION.md` (Joel, Antigravity y Claude Code). `main` es producción: **nunca hagas commit ni push directamente a `main`** (bloqueado por hook `pre-push`).
 *   Cada vez que termines una tarea que implique crear, modificar o eliminar código o documentos, **sube los cambios en una rama propia, abre un Pull Request, verifica el check automático y promuévelo**:
     ```bash
-    git fetch origin
-    npm run solapes -- --rutas "<carpeta del documento>" # ANTES de empezar: ¿hay un PR abierto sobre esto?
-    git switch -c antigravity/<tema-corto> origin/main   # al empezar la tarea
-    git add <archivos-de-la-tarea>
-    git commit -m "<mensaje-convencional>"
-    git merge origin/main                               # integrar y volver a validar (linters / --no-catalog)
-    git push -u origin antigravity/<tema-corto>
-    gh pr create --repo JoelJuana/proyectos_ia ...      # abrir PR hacia main (Draft PR temprano si la tarea es larga)
+    npm run tarea -- <tema> --agente antigravity --rutas "<carpeta>"  # copia aislada + solapes (nunca editar en el Escritorio)
+    cd ~/.gemini/workspaces/proyectos_ia--<tema>
+    git add <archivos-de-la-tarea> && git commit -m "<mensaje-convencional>"
+    git push -u origin antigravity/<tema> && gh pr create --draft --repo JoelJuana/proyectos_ia   # con el primer commit
+    gh pr ready <n> && npm run merge-pr -- <n> --sync   # espera la CI, integra main si es seguro, fusiona y sincroniza
+    npm run tarea -- --cerrar <tema> --agente antigravity
     ```
 *   **Aprobación sin frenar a Joel:** Tanto **Antigravity** como **Claude Code** (además de Joel) pueden aprobar y fusionar PRs, siempre con `npm run merge-pr -- <n> --sync`. El script solo fusiona con el PR sin conflictos, los checks en verde y la rama **al día con `main`**; avisa a los PRs que solapan y encadena `after-merge`. Los linters del dominio deben dar `0` errores sobre la rama integrada; es preferible la revisión cruzada cuando ambos trabajan sobre el mismo expediente.
-*   **Trabajo simultáneo y sincronización:** cumple `docs/COLABORACION.md` §3 bis y §4 bis.
-    - `after-merge` omite las carpetas con trabajo en curso, sin cambiar de rama ni tocar nada.
-    - Quien deja una carpeta OCUPADA relanza `npm run after-merge` al terminar.
-    - Si dos PRs tocan el mismo archivo, gana el primero que está listo; el segundo integra `origin/main` y revalida.
+*   **Máxima autonomía:** cumple las cinco reglas de `docs/COLABORACION.md` §2 y `docs/colaboracion/`. Tu archivo propio es `docs/agentes/antigravity.md`.
+    - Cada tarea en su copia aislada (`npm run tarea`): las carpetas del Escritorio son solo de lectura y las actualiza `after-merge`.
+    - Gana el primer PR que está listo. `merge-pr` integra `main` solo si es seguro; si hay choque real, integra a mano y revalida.
     - Nunca borres, muevas ni reorganices las carpetas de trabajo de Claude (`~/.claude/workspaces/`) sin pedirlo antes por PR o a Joel: un clon puede tener una rama a medio subir.
 
 ## 2. Convención de Commits (Conventional Commits)
