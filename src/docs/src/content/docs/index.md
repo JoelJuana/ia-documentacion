@@ -71,7 +71,7 @@ Selecciona la sección correspondiente para acceder de forma inmediata a los con
   </div>
   <div class="dashboard-card">
     <h3>Skills de Agente</h3>
-    <p class="stat-number">13</p>
+    <p class="stat-number">18</p>
     <span class="stat-sub">Sincronización bidireccional</span>
   </div>
   <div class="dashboard-card">

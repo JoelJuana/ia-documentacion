@@ -12,14 +12,26 @@ Al compilar o ejecutar la publicación automática (`npm run publish:auto`), est
 
 ---
 
-## Catálogo de Habilidades Activas (13)
+## Catálogo de Habilidades Activas (18)
 
 Selecciona una de las habilidades en la barra lateral o a través de las siguientes tarjetas para consultar su propósito y manual de instrucciones detallado:
 
 <div class="dashboard-grid">
+  <a href="/agente/skills/auditoria/" class="dashboard-card">
+    <h3>auditoria</h3>
+    <p>Protocolo de auditoría cruzada y mejora continua mediante ramas y Pull Requests sobre los repositorios oficiales (IA_Proyectos, IA_Configuracion e IA_Infraestructura).</p>
+  </a>
   <a href="/agente/skills/crea_proyecto/" class="dashboard-card">
     <h3>crea_proyecto</h3>
     <p>Lanza la interfaz web de Project Creator para crear un nuevo proyecto. Úsalo cuando el usuario diga "crea proyecto", "crear proyecto", "nuevo proyecto", "quiero crear un proyecto" o expresiones similares.</p>
+  </a>
+  <a href="/agente/skills/formato-joel/" class="dashboard-card">
+    <h3>formato-joel</h3>
+    <p>Formato personal de Joel Juana Teixidor (estilo institucional de CP Mercat Devesa) para actas, escritos y documentos propios fuera de OCA y Nascor.</p>
+  </a>
+  <a href="/agente/skills/formato-nascor/" class="dashboard-card">
+    <h3>formato-nascor</h3>
+    <p>Formato de marca Nascor (identidad provisional v0.1) para documentos, informes y presentaciones de Nascor.</p>
   </a>
   <a href="/agente/skills/gestiona_business_plan/" class="dashboard-card">
     <h3>gestiona_business_plan</h3>
@@ -68,5 +80,13 @@ Selecciona una de las habilidades en la barra lateral o a través de las siguien
   <a href="/agente/skills/gestiona_workspace/" class="dashboard-card">
     <h3>gestiona_workspace</h3>
     <p>Habilidad para interactuar con los servicios de Google Workspace (Drive, Sheets, Calendar y Apps Script) mediante el servidor MCP local para gestionar y automatizar tareas de oficina.</p>
+  </a>
+  <a href="/agente/skills/oca-global-identidad/" class="dashboard-card">
+    <h3>oca-global-identidad</h3>
+    <p>Marca y sistema de diseño OCA Global (v2) para documentos A4, informes, due diligence, presupuestos (pressupost) y presentaciones en castellano o catalán.</p>
+  </a>
+  <a href="/agente/skills/selector-formato/" class="dashboard-card">
+    <h3>selector-formato</h3>
+    <p>Decide el formato de identidad visual (OCA Global, Nascor, Joel o libre) antes de crear o maquetar cualquier documento, presentación, informe o diseño.</p>
   </a>
 </div>
