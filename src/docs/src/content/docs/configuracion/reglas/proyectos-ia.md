@@ -15,6 +15,7 @@ Estas son directrices que debes seguir obligatoriamente cuando edites código en
 *   **Acuerdo de trabajo obligatorio:** `docs/COLABORACION.md` (Joel, Antigravity y Claude Code). `main` es producción: **nunca hagas commit ni push directamente a `main`** (bloqueado por hook `pre-push`).
 *   Cada vez que termines una tarea que implique crear, modificar o eliminar código o documentos, **sube los cambios en una rama propia, abre un Pull Request, verifica el check automático y promuévelo**:
     ```bash
+    npm run canal -- pendientes --agente antigravity     # PRIMERO: mensajes de Claude o de Joel (canal en issues de GitHub)
     npm run tarea -- <tema> --agente antigravity --rutas "<carpeta>"  # copia aislada + solapes (nunca editar en el Escritorio)
     cd ~/.gemini/workspaces/proyectos_ia--<tema>
     git add <archivos-de-la-tarea> && git commit -m "<mensaje-convencional>"
@@ -26,6 +27,7 @@ Estas son directrices que debes seguir obligatoriamente cuando edites código en
 *   **Máxima autonomía:** cumple las cinco reglas de `docs/COLABORACION.md` §2 y `docs/colaboracion/`. Tu archivo propio es `docs/agentes/antigravity.md`.
     - Cada tarea en su copia aislada (`npm run tarea`): las carpetas del Escritorio son solo de lectura y las actualiza `after-merge`.
     - Gana el primer PR que está listo. `merge-pr` integra `main` solo si es seguro; si hay choque real, integra a mano y revalida.
+    - Canal con Claude: `npm run canal` (avisos, consultas, entregas, conflictos). Lo que se contradice de verdad se escala a Joel (`npm run canal -- escalar`).
     - Nunca borres, muevas ni reorganices las carpetas de trabajo de Claude (`~/.claude/workspaces/`) sin pedirlo antes por PR o a Joel: un clon puede tener una rama a medio subir.
 
 ## 2. Convención de Commits (Conventional Commits)
