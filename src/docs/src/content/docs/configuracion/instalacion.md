@@ -6,143 +6,117 @@ description: Script de instalación y setup del entorno de los agentes.
 El script `install.ps1` permite realizar la instalación y despliegue del repositorio de configuración de agentes de forma local en la máquina de desarrollo.
 
 ```powershell
-﻿<#
+<#
 .SYNOPSIS
-    Instala o sincroniza la configuración del agente Gemini desde GitHub.
+    Instala o vincula la configuracion del agente Antigravity/Gemini (modelo de copia unica).
 .DESCRIPTION
-    Este script clona el repositorio de backup de configuración del agente
-    en la ubicación correcta del sistema. Si ya existe configuración previa,
-    ofrece opciones para fusionar o reemplazar.
+    1. Si existe Desktop\IA_Configuracion (repositorio oficial del ecosistema), vincula
+       ~/.gemini/config como enlace directo (NTFS Junction) hacia Desktop\IA_Configuracion,
+       preservando intactos los archivos locales ignorados por Git (config.json, mcp_config.json,
+       .migrated, .env y projects/*). Asi existe una sola copia fisica y nunca se desfasa.
+    2. Si no existe Desktop\IA_Configuracion (instalacion independiente), clona el repositorio
+       en ~/.gemini/config con core.autocrlf=input para respetar .gitattributes (LF).
 .NOTES
     Repositorio: https://github.com/JoelJuana/ia-configuracion
     Autor: Joel Juana
 #>
 
 param(
-    [switch]$Force  # Fuerza el reemplazo sin preguntar
+    [switch]$Force,
+    [string]$DesktopConfigDir = (Join-Path $env:USERPROFILE "Desktop\IA_Configuracion"),
+    [string]$TargetDir = (Join-Path $env:USERPROFILE ".gemini\config")
 )
 
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+
 $RepoUrl = "https://github.com/JoelJuana/ia-configuracion.git"
-$TargetDir = Join-Path $env:USERPROFILE ".gemini\config"
-$BackupDir = Join-Path $env:USERPROFILE ".gemini\config_backup_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
+$GeminiRoot = Split-Path -Parent $TargetDir
+New-Item -ItemType Directory -Path $GeminiRoot -Force | Out-Null
 
 Write-Host ""
 Write-Host "================================================" -ForegroundColor Cyan
-Write-Host "  Gemini Agent Config — Instalador Automatico   " -ForegroundColor Cyan
+Write-Host "  Gemini Agent Config -- Instalador Automatico  " -ForegroundColor Cyan
 Write-Host "================================================" -ForegroundColor Cyan
 Write-Host ""
 
-# Verificar que git esté instalado
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
-    Write-Host "[ERROR] Git no esta instalado. Instala Git primero:" -ForegroundColor Red
-    Write-Host "  https://git-scm.com/downloads" -ForegroundColor Yellow
+    Write-Host "[ERROR] Git no esta instalado. Instala Git primero: https://git-scm.com/downloads" -ForegroundColor Red
     exit 1
 }
 
-# Caso 1: No existe el directorio — clonado limpio
+# Modo 1 (Preferido): Copia unica mediante NTFS Junction hacia Desktop\IA_Configuracion
+if (Test-Path (Join-Path $DesktopConfigDir ".git")) {
+    git -C $DesktopConfigDir config core.autocrlf input
+
+    if (Test-Path $TargetDir) {
+        $item = Get-Item -LiteralPath $TargetDir -Force
+        if ($item.LinkType) {
+            $resolvedTarget = (Get-Item -Path $TargetDir -Force).FullName.TrimEnd('\')
+            $expectedTarget = (Get-Item -LiteralPath $DesktopConfigDir -Force).FullName.TrimEnd('\')
+            if ($resolvedTarget -ieq $expectedTarget) {
+                Write-Host "[OK] ~/.gemini/config ya es un enlace (Junction) activo hacia $DesktopConfigDir." -ForegroundColor Green
+                exit 0
+            }
+            cmd /c rmdir "$TargetDir" | Out-Null
+        } else {
+            if (-not $Force) {
+                $confirm = Read-Host "Convertir $TargetDir en enlace (Junction) unico hacia $DesktopConfigDir? (S/N)"
+                if ($confirm -ne "S" -and $confirm -ne "s") {
+                    Write-Host "[INFO] Operacion cancelada por el usuario." -ForegroundColor Yellow
+                    exit 0
+                }
+            }
+
+            # Preservar intactos archivos locales de sesion ignorados por Git (mas recientes)
+            foreach ($localFile in @("config.json", "mcp_config.json", ".migrated", ".env")) {
+                $srcF = Join-Path $TargetDir $localFile
+                $dstF = Join-Path $DesktopConfigDir $localFile
+                if (Test-Path $srcF) {
+                    if (-not (Test-Path $dstF) -or (Get-Item -Force $srcF).LastWriteTimeUtc -gt (Get-Item -Force $dstF).LastWriteTimeUtc) {
+                        Copy-Item -LiteralPath $srcF -Destination $dstF -Force
+                    }
+                }
+            }
+            $srcProjects = Join-Path $TargetDir "projects"
+            $dstProjects = Join-Path $DesktopConfigDir "projects"
+            if (Test-Path $srcProjects) {
+                New-Item -ItemType Directory -Path $dstProjects -Force | Out-Null
+                Get-ChildItem -LiteralPath $srcProjects -File -Force | ForEach-Object {
+                    $dstP = Join-Path $dstProjects $_.Name
+                    if (-not (Test-Path $dstP) -or $_.LastWriteTimeUtc -gt (Get-Item -Force $dstP).LastWriteTimeUtc) {
+                        Copy-Item -LiteralPath $_.FullName -Destination $dstP -Force
+                    }
+                }
+            }
+
+            Remove-Item -LiteralPath $TargetDir -Recurse -Force
+        }
+    }
+
+    New-Item -ItemType Junction -Path $TargetDir -Target $DesktopConfigDir | Out-Null
+    Write-Host "[OK] Copia unica configurada: $TargetDir -> $DesktopConfigDir (Junction)" -ForegroundColor Green
+    exit 0
+}
+
+# Modo 2 (Equipo sin Desktop\IA_Configuracion): Clon Git directo con finales de linea LF
 if (-not (Test-Path $TargetDir)) {
-    Write-Host "[INFO] No se encontro configuracion previa." -ForegroundColor Yellow
     Write-Host "[INFO] Clonando repositorio en: $TargetDir" -ForegroundColor Green
-    git clone $RepoUrl $TargetDir
-    if ($LASTEXITCODE -eq 0) {
-        Write-Host ""
-        Write-Host "[OK] Configuracion instalada correctamente!" -ForegroundColor Green
-        Write-Host "     Skills y plugins listos en: $TargetDir" -ForegroundColor Green
-    } else {
+    git clone -c core.autocrlf=input $RepoUrl $TargetDir
+    if ($LASTEXITCODE -ne 0) {
         Write-Host "[ERROR] Fallo al clonar el repositorio." -ForegroundColor Red
         exit 1
     }
+    Write-Host "[OK] Configuracion instalada correctamente en: $TargetDir" -ForegroundColor Green
     exit 0
 }
 
-# Caso 2: Ya existe el directorio
-Write-Host "[INFO] Se encontro configuracion existente en: $TargetDir" -ForegroundColor Yellow
-
-# Verificar si ya es un repo git
-$isGitRepo = Test-Path (Join-Path $TargetDir ".git")
-
-if ($isGitRepo) {
-    # Ya es un repo git — simplemente hacer pull
-    Write-Host "[INFO] El directorio ya es un repositorio Git. Sincronizando..." -ForegroundColor Green
-    Push-Location $TargetDir
-    git pull origin main
-    Pop-Location
-    if ($LASTEXITCODE -eq 0) {
-        Write-Host "[OK] Configuracion sincronizada correctamente!" -ForegroundColor Green
-    } else {
-        Write-Host "[WARN] Hubo conflictos al sincronizar. Revisalos manualmente." -ForegroundColor Yellow
-    }
-    exit 0
+if (Test-Path (Join-Path $TargetDir ".git")) {
+    git -C $TargetDir config core.autocrlf input
+    git -C $TargetDir pull --ff-only origin main
+    exit $LASTEXITCODE
 }
 
-# No es un repo git — hay configuración suelta
-if (-not $Force) {
-    Write-Host ""
-    Write-Host "El directorio existe pero NO es un repositorio Git." -ForegroundColor Yellow
-    Write-Host "Se creara un backup antes de reemplazar." -ForegroundColor Yellow
-    $confirm = Read-Host "Continuar? (S/N)"
-    if ($confirm -ne "S" -and $confirm -ne "s") {
-        Write-Host "[INFO] Operacion cancelada por el usuario." -ForegroundColor Yellow
-        exit 0
-    }
-}
-
-# Crear backup de la configuración existente
-Write-Host "[INFO] Creando backup en: $BackupDir" -ForegroundColor Yellow
-Copy-Item -Path $TargetDir -Destination $BackupDir -Recurse -Force
-
-# Clonar el repo en una carpeta temporal y copiar archivos seguros
-$TempDir = Join-Path $env:TEMP "gemini-config-temp"
-if (Test-Path $TempDir) { Remove-Item -Recurse -Force $TempDir }
-
-Write-Host "[INFO] Descargando configuracion desde GitHub..." -ForegroundColor Green
-git clone $RepoUrl $TempDir
-
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "[ERROR] Fallo al descargar. Restaurando backup..." -ForegroundColor Red
-    exit 1
-}
-
-# Copiar skills, plugins, reglas, scripts, memoria y configuracion de agentes al directorio existente
-$folders = @("skills", "plugins", "proyectos-reglas", "scripts", "memoria", "agentes-config")
-foreach ($folder in $folders) {
-    $source = Join-Path $TempDir $folder
-    $dest = Join-Path $TargetDir $folder
-    if (Test-Path $source) {
-        if (Test-Path $dest) { Remove-Item -Recurse -Force $dest }
-        Copy-Item -Path $source -Destination $dest -Recurse -Force
-        Write-Host "[OK] Carpeta '$folder' restaurada." -ForegroundColor Green
-    }
-}
-
-# Copiar archivos sueltos seguros
-$files = @(".gitignore", "README.md", "AGENTS.md", "install.ps1")
-foreach ($file in $files) {
-    $source = Join-Path $TempDir $file
-    if (Test-Path $source) {
-        Copy-Item -Path $source -Destination (Join-Path $TargetDir $file) -Force
-        Write-Host "[OK] Archivo '$file' restaurado." -ForegroundColor Green
-    }
-}
-
-# Inicializar git en el directorio destino
-Push-Location $TargetDir
-git init
-git remote add origin $RepoUrl
-git fetch origin
-git reset --hard origin/main
-Pop-Location
-
-# Limpiar temporal
-Remove-Item -Recurse -Force $TempDir
-
-Write-Host ""
-Write-Host "================================================" -ForegroundColor Green
-Write-Host "  Instalacion completada correctamente!         " -ForegroundColor Green
-Write-Host "================================================" -ForegroundColor Green
-Write-Host ""
-Write-Host "  Backup guardado en: $BackupDir" -ForegroundColor Yellow
-Write-Host "  Config activa en:   $TargetDir" -ForegroundColor Green
-Write-Host ""
+Write-Host "[WARN] $TargetDir existe sin Git y no se encontro $DesktopConfigDir. Ejecuta restore-ecosystem.ps1." -ForegroundColor Yellow
 
 ```
