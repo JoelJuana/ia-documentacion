@@ -11,30 +11,20 @@ description: Directrices y reglas obligatorias específicas del repositorio Proy
 
 Estas son directrices que debes seguir obligatoriamente cuando edites código en este espacio de trabajo (`C:\Users\jjtei\Desktop\IA_Proyectos`):
 
-## 1. Sincronización con GitHub mediante Ramas y Pull Requests
-*   **Acuerdo de trabajo obligatorio (`docs/COLABORACION.md` y `docs/auditorias/README.md`)**: `main` es producción y está protegida en GitHub. **Nunca hagas `commit` ni `push` directamente a `main`** de `JoelJuana/proyectos_ia`.
-*   **Flujo estándar por tarea**:
-    1. Consulta PRs abiertos y borradores con `gh pr list --repo JoelJuana/proyectos_ia` (`C:\Users\jjtei\.local\bin\gh.exe`) para verificar que ningún PR de Claude Code (`auditoria/<ID>`) esté tocando el mismo documento. Si lo toca, **coméntalo en el PR** (`gh pr comment <number> --repo JoelJuana/proyectos_ia --body "..."`) en lugar de sobrescribirlo.
-    2. Actualiza referencias y crea una rama temática limpia desde `origin/main` (en tareas multipieza o largas, abre un **Draft PR** temprano con `gh pr create --draft` como semáforo de archivo ocupado):
-       ```bash
-       git fetch origin
-       git switch -c antigravity/<tema-corto> origin/main
-       ```
-    3. Desarrolla, compila (en documentos editoriales usa siempre `build_editorial.js <documento.html> --no-catalog` para no generar conflictos falsos en `catalog.js`) y haz commits convencionales con finales de línea **LF** (`.gitattributes`).
-    4. Antes de abrir o marcar listo el PR (`gh pr ready`), integra `origin/main`, resuelve cualquier conflicto (si hay conflicto en `.pdf`/`.docx`, resuelve `documento.html` y recompila con `--no-catalog`) y **vuelve a ejecutar los linters** sobre el resultado integrado:
-       ```bash
-       git fetch origin
-       git merge origin/main
-       # re-ejecutar linters / builds de validación
-       git push -u origin antigravity/<tema-corto>
-       ```
-    5. Abre el Pull Request hacia `main` con `gh pr create --repo JoelJuana/proyectos_ia --base main --head antigravity/<tema-corto> --title "..." --body "..."` siguiendo `.github/pull_request_template.md`.
-*   **Aprobación y Merge**: **Joel aprueba y fusiona**. Queda estrictamente prohibido que fusiones tus propios PRs.
-*   **Protocolo tras el Merge en 1 comando (`npm run after-merge`)**: Cuando Joel fusione un PR (tuyo o de Claude Code) en `main`, ejecuta:
+## 1. Sincronización con GitHub mediante ramas y Pull Requests
+*   **Acuerdo de trabajo obligatorio:** `docs/COLABORACION.md` (Joel, Antigravity y Claude Code). `main` es producción: **nunca hagas commit ni push directamente a `main`** (bloqueado por hook `pre-push`).
+*   Cada vez que termines una tarea que implique crear, modificar o eliminar código o documentos, **sube los cambios en una rama propia, abre un Pull Request, verifica el check automático y promuévelo**:
     ```bash
-    npm run after-merge --prefix "C:\Users\jjtei\Desktop\IA_Proyectos"
+    git fetch origin
+    gh pr list --repo JoelJuana/proyectos_ia            # comprobar que no choque con un PR abierto de Claude
+    git switch -c antigravity/<tema-corto> origin/main   # al empezar la tarea
+    git add <archivos-de-la-tarea>
+    git commit -m "<mensaje-convencional>"
+    git merge origin/main                               # integrar y volver a validar (linters / --no-catalog)
+    git push -u origin antigravity/<tema-corto>
+    gh pr create --repo JoelJuana/proyectos_ia ...      # abrir PR hacia main
     ```
-    *(Automatiza `git switch main && git pull --ff-only`, `--sync-catalog`, `build-portfolio.js` cuando aplique y `publish:auto`).*
+*   **Aprobación sin frenar a Joel:** Tanto **Antigravity** como **Claude Code** (además de Joel) pueden aprobar y fusionar PRs (`gh pr merge <n> --repo JoelJuana/proyectos_ia --merge --delete-branch`) una vez que el PR esté limpio (`MERGEABLE`), con linters a `0` errores y el check `validate-pr.yml` en `pass` (preferentemente en revisión cruzada cuando ambos trabajen sobre el mismo expediente). Tras cualquier merge en `main`, ejecuta `npm run after-merge`.
 
 ## 2. Convención de Commits (Conventional Commits)
 *   Todos los commits deben seguir el estándar convencional:
