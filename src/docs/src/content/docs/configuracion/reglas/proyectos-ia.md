@@ -12,29 +12,29 @@ description: Directrices y reglas obligatorias específicas del repositorio Proy
 Estas son directrices que debes seguir obligatoriamente cuando edites código en este espacio de trabajo (`C:\Users\jjtei\Desktop\IA_Proyectos`):
 
 ## 1. Sincronización con GitHub mediante Ramas y Pull Requests
-*   **Acuerdo de trabajo obligatorio (`docs/COLABORACION.md` y `docs/auditorias/README.md`)**: `main` es producción. **Nunca hagas `commit` ni `push` directamente a `main`** de `JoelJuana/proyectos_ia`.
+*   **Acuerdo de trabajo obligatorio (`docs/COLABORACION.md` y `docs/auditorias/README.md`)**: `main` es producción y está protegida en GitHub. **Nunca hagas `commit` ni `push` directamente a `main`** de `JoelJuana/proyectos_ia`.
 *   **Flujo estándar por tarea**:
-    1. Consulta PRs abiertos (`/api/git/api/pulls?owner=JoelJuana&repo=proyectos_ia`) para verificar que ningún PR de Claude Code (`auditoria/<ID>`) esté tocando el mismo documento. Si lo toca, **coméntalo en el PR** (`POST /api/git/api/pulls/<number>/comments`) en lugar de sobrescribirlo.
-    2. Actualiza referencias y crea una rama temática limpia desde `origin/main`:
+    1. Consulta PRs abiertos y borradores con `gh pr list --repo JoelJuana/proyectos_ia` (`C:\Users\jjtei\.local\bin\gh.exe`) para verificar que ningún PR de Claude Code (`auditoria/<ID>`) esté tocando el mismo documento. Si lo toca, **coméntalo en el PR** (`gh pr comment <number> --repo JoelJuana/proyectos_ia --body "..."`) en lugar de sobrescribirlo.
+    2. Actualiza referencias y crea una rama temática limpia desde `origin/main` (en tareas multipieza o largas, abre un **Draft PR** temprano con `gh pr create --draft` como semáforo de archivo ocupado):
        ```bash
        git fetch origin
        git switch -c antigravity/<tema-corto> origin/main
        ```
-    3. Desarrolla, compila (PDF/DOCX/previews incluidos si cambia un HTML editorial, evitando ensuciar catálogos globales de otras carpetas si hay PRs concurrentes) y haz commits convencionales con finales de línea **LF**.
-    4. Antes de abrir el PR, integra `origin/main`, resuelve cualquier conflicto y **vuelve a ejecutar los linters** sobre el resultado integrado:
+    3. Desarrolla, compila (en documentos editoriales usa siempre `build_editorial.js <documento.html> --no-catalog` para no generar conflictos falsos en `catalog.js`) y haz commits convencionales con finales de línea **LF** (`.gitattributes`).
+    4. Antes de abrir o marcar listo el PR (`gh pr ready`), integra `origin/main`, resuelve cualquier conflicto (si hay conflicto en `.pdf`/`.docx`, resuelve `documento.html` y recompila con `--no-catalog`) y **vuelve a ejecutar los linters** sobre el resultado integrado:
        ```bash
        git fetch origin
        git merge origin/main
        # re-ejecutar linters / builds de validación
        git push -u origin antigravity/<tema-corto>
        ```
-    5. Abre el Pull Request hacia `main` (`POST /api/git/api/pulls` con `owner="JoelJuana"`, `repo="proyectos_ia"`, usando la estructura de `.github/pull_request_template.md`: qué cambia, por qué, validación y pasos post-merge).
+    5. Abre el Pull Request hacia `main` con `gh pr create --repo JoelJuana/proyectos_ia --base main --head antigravity/<tema-corto> --title "..." --body "..."` siguiendo `.github/pull_request_template.md`.
 *   **Aprobación y Merge**: **Joel aprueba y fusiona**. Queda estrictamente prohibido que fusiones tus propios PRs.
-*   **Protocolo tras el Merge (incluidas auditorías `auditoria/<ID>` de Claude Code)**: Cuando Joel fusione un PR en `main`, ejecuta en `IA_Proyectos` (rama `main`):
-    1. `git switch main && git pull`
-    2. `node "C:\Users\jjtei\.gemini\config\skills\gestiona_editorial\scripts\build_editorial.js" --sync-catalog` (si hubo cambios editoriales o auditorías fusionadas)
-    3. `node scripts/build-portfolio.js` (si cambió `projects.json`)
-    4. `npm run publish:auto --prefix "C:\Users\jjtei\Desktop\IA_Documentacion\src\docs"`
+*   **Protocolo tras el Merge en 1 comando (`npm run after-merge`)**: Cuando Joel fusione un PR (tuyo o de Claude Code) en `main`, ejecuta:
+    ```bash
+    npm run after-merge --prefix "C:\Users\jjtei\Desktop\IA_Proyectos"
+    ```
+    *(Automatiza `git switch main && git pull --ff-only`, `--sync-catalog`, `build-portfolio.js` cuando aplique y `publish:auto`).*
 
 ## 2. Convención de Commits (Conventional Commits)
 *   Todos los commits deben seguir el estándar convencional:
