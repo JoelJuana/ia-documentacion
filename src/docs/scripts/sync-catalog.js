@@ -60,6 +60,19 @@ const targetAgentsRules = [
   }
 ];
 
+function isGitOrSameAsConfig(targetDir) {
+  try {
+    if (!fs.existsSync(targetDir)) return false;
+    if (fs.existsSync(path.join(targetDir, '.git'))) return true;
+    if (fs.existsSync(configuracionRoot)) {
+      return fs.realpathSync(targetDir).toLowerCase() === fs.realpathSync(configuracionRoot).toLowerCase();
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
 function fixEncoding(text) {
   return text
     .replace(/Ã¡/g, 'á')
@@ -568,6 +581,10 @@ ${detailSections}`;
 
 // Reconciliación bidireccional entre ~/.gemini/config/skills y IA_Configuracion/skills
 function reconcileActiveSkillsIntoConfig() {
+  // Nunca copiar archivos encima de un repositorio Git ni auto-copiarse sobre un enlace (Junction)
+  if (isGitOrSameAsConfig(geminiActiveConfigRoot) || fs.existsSync(path.join(configuracionRoot, '.git'))) {
+    return;
+  }
   const activeSkillsRoot = path.join(geminiActiveConfigRoot, 'skills');
   if (!fs.existsSync(activeSkillsRoot) || !fs.existsSync(skillsDir)) return;
 
@@ -646,18 +663,20 @@ ${skillData.body}
       fs.writeFileSync(targetPath, fileContent, 'utf8');
       console.log(`Ficha de skill individual creada en: ${targetPath}`);
 
-      // Sincronizar también al directorio activo de Antigravity (~/.gemini/config/skills/<item>) como carpeta física real
-      try {
-        const activeSkillDir = path.join(geminiActiveConfigRoot, 'skills', item);
-        if (fs.existsSync(activeSkillDir)) {
-          const lstat = fs.lstatSync(activeSkillDir);
-          if (lstat.isSymbolicLink()) {
-            fs.rmSync(activeSkillDir, { recursive: true, force: true });
+      // Sincronizar al directorio activo (~/.gemini/config/skills/<item>) SOLO si no es repositorio Git ni Junction
+      if (!isGitOrSameAsConfig(geminiActiveConfigRoot)) {
+        try {
+          const activeSkillDir = path.join(geminiActiveConfigRoot, 'skills', item);
+          if (fs.existsSync(activeSkillDir)) {
+            const lstat = fs.lstatSync(activeSkillDir);
+            if (lstat.isSymbolicLink()) {
+              fs.rmSync(activeSkillDir, { recursive: true, force: true });
+            }
           }
+          fs.cpSync(itemPath, activeSkillDir, { recursive: true, force: true });
+        } catch (err) {
+          console.warn(`Aviso al sincronizar skill activa ${item}:`, err.message);
         }
-        fs.cpSync(itemPath, activeSkillDir, { recursive: true, force: true });
-      } catch (err) {
-        console.warn(`Aviso al sincronizar skill activa ${item}:`, err.message);
       }
     }
   });
@@ -711,13 +730,15 @@ function syncReglasDocumentacion() {
   const utf8Clean = fixEncoding(rawContent);
   const cleanContent = cleanEmojisFromHeadings(utf8Clean);
 
-  // Propagar también a ~/.gemini/config/AGENTS.md para mantener alineadas las reglas activas del agente
-  try {
-    if (fs.existsSync(geminiActiveConfigRoot)) {
-      fs.writeFileSync(path.join(geminiActiveConfigRoot, 'AGENTS.md'), utf8Clean, 'utf8');
+  // Propagar a ~/.gemini/config/AGENTS.md SOLO si no es repositorio Git ni Junction
+  if (!isGitOrSameAsConfig(geminiActiveConfigRoot)) {
+    try {
+      if (fs.existsSync(geminiActiveConfigRoot)) {
+        fs.writeFileSync(path.join(geminiActiveConfigRoot, 'AGENTS.md'), utf8Clean.replace(/\r\n/g, '\n'), 'utf8');
+      }
+    } catch (err) {
+      console.warn('Aviso al sincronizar ~/.gemini/config/AGENTS.md:', err.message);
     }
-  } catch (err) {
-    console.warn('Aviso al sincronizar ~/.gemini/config/AGENTS.md:', err.message);
   }
 
   const fileContent = `---
@@ -745,13 +766,23 @@ ${cleanContent}
 
 // 4. Sincronizar Reglas Específicas (.agents/AGENTS.md) de los Proyectos
 function syncProjectRules() {
-  console.log('Sincronizando reglas específicas de agentes en los proyectos...');
+  console.log('Sincronizando reglas específicas de agentes en el repositorio local...');
   targetAgentsRules.forEach(rule => {
-    if (!fs.existsSync(rule.src) || !fs.existsSync(path.dirname(path.dirname(rule.dest)))) {
+    const repoRoot = path.dirname(path.dirname(rule.dest));
+    if (!fs.existsSync(rule.src) || !fs.existsSync(repoRoot)) {
+      return;
+    }
+    // No escribir sobre repositorios Git hermanos del Escritorio (espejos de lectura de main)
+    if (path.resolve(repoRoot).toLowerCase() !== path.resolve(documentacionRoot).toLowerCase() &&
+        fs.existsSync(path.join(repoRoot, '.git'))) {
       return;
     }
     const content = fs.readFileSync(rule.src, 'utf8');
-    const fixedContent = fixEncoding(content);
+    const fixedContent = fixEncoding(content).replace(/\r\n/g, '\n');
+    if (fs.existsSync(rule.dest)) {
+      const current = fs.readFileSync(rule.dest, 'utf8').replace(/\r\n/g, '\n');
+      if (current === fixedContent) return;
+    }
 
     fs.mkdirSync(path.dirname(rule.dest), { recursive: true });
     fs.writeFileSync(rule.dest, fixedContent, 'utf8');
@@ -934,12 +965,14 @@ ${parsed.body}
           fs.writeFileSync(targetPath, pluginContent, 'utf8');
         }
 
-        // Sincronizar plugin hacia ~/.gemini/config/plugins/<p>
-        try {
-          const activePluginDir = path.join(geminiActiveConfigRoot, 'plugins', p);
-          fs.cpSync(pluginPath, activePluginDir, { recursive: true, force: true });
-        } catch (err) {
-          console.warn(`Aviso al sincronizar plugin ${p}:`, err.message);
+        // Sincronizar plugin hacia ~/.gemini/config/plugins/<p> SOLO si no es repositorio Git ni Junction
+        if (!isGitOrSameAsConfig(geminiActiveConfigRoot)) {
+          try {
+            const activePluginDir = path.join(geminiActiveConfigRoot, 'plugins', p);
+            fs.cpSync(pluginPath, activePluginDir, { recursive: true, force: true });
+          } catch (err) {
+            console.warn(`Aviso al sincronizar plugin ${p}:`, err.message);
+          }
         }
 
         parsedPlugins.push({
@@ -951,13 +984,15 @@ ${parsed.body}
       }
     });
 
-    // Purgar plugins obsoletos en ~/.gemini/config/plugins
-    const activePluginsRoot = path.join(geminiActiveConfigRoot, 'plugins');
-    if (fs.existsSync(activePluginsRoot)) {
-      for (const existing of fs.readdirSync(activePluginsRoot)) {
-        const full = path.join(activePluginsRoot, existing);
-        if (fs.statSync(full).isDirectory() && !validPluginDirs.has(existing)) {
-          fs.rmSync(full, { recursive: true, force: true });
+    // Purgar plugins obsoletos en ~/.gemini/config/plugins SOLO si no es repositorio Git ni Junction
+    if (!isGitOrSameAsConfig(geminiActiveConfigRoot)) {
+      const activePluginsRoot = path.join(geminiActiveConfigRoot, 'plugins');
+      if (fs.existsSync(activePluginsRoot)) {
+        for (const existing of fs.readdirSync(activePluginsRoot)) {
+          const full = path.join(activePluginsRoot, existing);
+          if (fs.statSync(full).isDirectory() && !validPluginDirs.has(existing)) {
+            fs.rmSync(full, { recursive: true, force: true });
+          }
         }
       }
     }
