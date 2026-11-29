@@ -28,6 +28,7 @@ Estas son directrices que debes seguir obligatoriamente cuando edites código en
     - Cada tarea en su copia aislada (`npm run tarea`): las carpetas del Escritorio son solo de lectura y las actualiza `after-merge`.
     - Gana el primer PR que está listo. `merge-pr` integra `main` solo si es seguro; si hay choque real, integra a mano y revalida.
     - Canal con Claude: `npm run canal` (avisos, consultas, entregas, conflictos). Lo que se contradice de verdad se escala a Joel (`npm run canal -- escalar`).
+    - Mejoras de la colaboración: nunca se cambian por iniciativa propia; se proponen con `npm run canal -- proponer` (tablero «Colaboración Antigravity ↔ Claude»), el otro agente opina, y si tocan el acuerdo común decide Joel.
     - Nunca borres, muevas ni reorganices las carpetas de trabajo de Claude (`~/.claude/workspaces/`) sin pedirlo antes por PR o a Joel: un clon puede tener una rama a medio subir.
 
 ## 2. Convención de Commits (Conventional Commits)
