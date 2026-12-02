@@ -1,15 +1,15 @@
 ---
 title: Plugin "comite-registral-cccat"
-description: "Comité de Propiedad Horizontal en Cataluña para Antigravity y Claude Code: 6 agentes expertos (redactor notarial, vecino desconfiado, registrador, fiscalista ATC, abogado-administrador y director de maquetación), motores deterministas en Python, corpus BOE de 409 preceptos con el texto oficial catalán del CCCat, 46 resoluciones verificadas y control de reformas normativas. Redacta, audita, cierra Asambleas y prepara la Notaría y el Registro con 0 errores registrales."
+description: "Comité de Propiedad Horizontal en Cataluña para Antigravity y Claude Code: 6 agentes expertos (redactor notarial, vecino desconfiado, registrador, fiscalista ATC, abogado-administrador y director de maquetación), motores deterministas en Python, corpus BOE de 409 preceptos con el texto oficial catalán del CCCat, 46 resoluciones verificadas, control de reformas normativas y aviso semanal de doctrina nueva. Redacta, audita, cierra Asambleas y prepara la Notaría y el Registro con 0 errores registrales."
 ---
 
 *   **Ruta en repositorio**: `IA_Configuracion/plugins/comite-registral-cccat/`
-*   **Versión**: `v2.6.0`
+*   **Versión**: `v2.7.0`
 *   **Estado**: Activo
 
 ---
 
-# Comité Registral, Consenso Vecinal, Maquetación Notarial, Fiscal ATC y PH CCCat (`comite-registral-cccat` v2.6.0)
+# Comité Registral, Consenso Vecinal, Maquetación Notarial, Fiscal ATC y PH CCCat (`comite-registral-cccat` v2.7.0)
 
 Plugin común de **Antigravity y Claude Code** (**6 agentes expertos**) para redactar, diplomar ante los vecinos, maquetar con ergonomía notarial sin compresión, auditar, celebrar Asambleas y blindar en Notaría y Registro **Estatutos, Reglamentos, Convocatorias, Cartas Explicativas y Dossiers Q&A de Sala, Papeletas nominales, hojas de escrutinio (`.xlsx`, opcionales), Actas bilingües (`ca`/`es`), Certificados, Minutas `.docx`, Modelos 600 ATC, Derramas complejas, Monitorios y Recursos Gubernativos (`DGDyEJ` / `DGSJFP`)** en Cataluña.
 
@@ -50,7 +50,8 @@ Pruebas: `python test_registral_tools.py` (28 pruebas). Las de cierre usan `scri
 
 ## Mantener el conocimiento al día
 
-- `python scripts/control_cambios_normativos.py --canal`: avisa si el BOE o el Portal Jurídic de Catalunya han publicado una reforma de alguna norma del corpus y lista las reformas ya publicadas que aún no están en vigor. Su salida se puede enviar tal cual con `npm run canal -- enviar` (repositorio `proyectos_ia`).
+- `python scripts/control_cambios_normativos.py --canal`: avisa si el BOE o el Portal Jurídic de Catalunya han publicado una reforma de alguna norma del corpus y lista las reformas ya publicadas que aún no están en vigor. Su salida se puede enviar tal cual con `npm run canal -- enviar` (repositorio `proyectos_ia`). Con `--doctrina` avisa también de resoluciones nuevas (BOE y DOGC) que aún no están en el catálogo, sin añadirlas.
+- **Aviso semanal automático**: la tarea programada de Windows «Comite Registral - control semanal» (`scripts/registrar_tarea_semanal.ps1`) ejecuta cada lunes `aviso_semanal_cccat.py`, que avisa por el canal solo si hay normas reformadas, reformas que entran en vigor en `30` días o doctrina candidata. Es local y no una GitHub Action porque `ia-configuracion` y `proyectos_ia` son privados y el token por defecto de una Action no puede abrir issues en otro repositorio sin añadir un secreto. Al recibir el aviso: regenerar el corpus con `build_corpus_boe.py` en una rama propia y verificar cada resolución candidata (fuente oficial y `lookup_norma.py`) antes de añadirla al catálogo.
 - `python scripts/build_corpus_boe.py`: regenera el corpus y los manuales `01` a `03` y `08` (siempre en una rama propia).
 - La doctrina nueva solo se añade al catálogo tras leer su texto íntegro en la fuente oficial (BOE, DOGC o CENDOJ), con `url` y fecha de verificación.
 
