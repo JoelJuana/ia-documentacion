@@ -94,7 +94,7 @@ docs/editorial/
 | **`seat_124_taller`** | **SEAT 124 FL** | Rojo SEAT `#C8102E` · Carbón `#111827` · Ámbar Bosch `#D97706` | `Barlow Condensed` + `IBM Plex Sans` + `JetBrains Mono` | 1. **Manual Eléctrico y Fichas de Circuito SVG**<br>*(Alta densidad técnica + DIN 72552 · 30 Hojas)* |
 
 <!-- AUTO-EDITORIAL-STATS:START -->
-> **Estado actual del catálogo editorial:** **36 documentos activos** (**145 páginas A4** y **32 archivos Word `.docx`**) — CP Mercat Devesa: **30** · Compra Farmacia: **1** · Ramón Turró: **1** · OCA Global: **3** · SEAT 124 FL: **1**.
+> **Estado actual del catálogo editorial:** **37 documentos activos** (**211 páginas A4** y **33 archivos Word `.docx`**) — CP Mercat Devesa: **31** · Compra Farmacia: **1** · Ramón Turró: **1** · OCA Global: **3** · SEAT 124 FL: **1**.
 <!-- AUTO-EDITORIAL-STATS:END -->
 
 ---
@@ -120,9 +120,9 @@ Cada carpeta de documento incluye un archivo ligero **`editorial.meta.json`** qu
 
 ---
 
-## Catálogo Vivo de Publicaciones A4 (36 Documentos)
+## Catálogo Vivo de Publicaciones A4 (37 Documentos)
 
-Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/catalog.js` (última compilación editorial: `2026-12-02` · **145 páginas A4** vectoriales · **32 exportaciones Word**):
+Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/catalog.js` (última compilación editorial: `2026-12-02` · **211 páginas A4** vectoriales · **33 exportaciones Word**):
 
 | Cliente / Ámbito | Título del Documento | Preset | Extensión y Formatos | Estado | Compilado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -141,6 +141,7 @@ Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/cata
 | **CP Mercat Devesa** | 2026-12-14 [02] · Acta de la Reunión Ordinaria de la Junta de Presidentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-02 |
 | **CP Mercat Devesa** | 2027-01-15 [01] · Convocatoria y Orden del Día — Asamblea General Extraordinaria | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-02 |
 | **CP Mercat Devesa** | 2027-01-15 [01B] · Guía para Propietarios y Boletín Oficial de Delegación de Voto | `actas_comunidad` | 3 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-02 |
+| **CP Mercat Devesa** | 2027-01-15 [01C] · Boletines Nominativos Pre-rellenados de Delegación de Asistencia y Voto (66 Propietarios) | `actas_comunidad` | 66 págs. (PDF + DOCX) | Listo para reparto · 66 titulares | 2026-12-02 |
 | **CP Mercat Devesa** | 2027-01-15 [02] · Hoja de Control de Asistencia, Delegaciones y Escrutinio | `actas_comunidad` | 5 págs. (PDF + HTML) | Generada desde el censo · 01/12/2026 | 2026-12-01 |
 | **CP Mercat Devesa** | 2027-01-15 [02B] · Hoja Interna de Seguimiento de Notificaciones y Oposiciones | `actas_comunidad` | 5 págs. (PDF + HTML) | Plantilla generada desde el censo | 2026-12-01 |
 | **CP Mercat Devesa** | 2027-01-15 [03] · Acta de la Asamblea General Extraordinaria y Notificación a Ausentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-01 |
