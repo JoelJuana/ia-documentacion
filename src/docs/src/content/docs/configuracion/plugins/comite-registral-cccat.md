@@ -1,6 +1,6 @@
 ---
 title: Plugin "comite-registral-cccat"
-description: "Comité de Propiedad Horizontal en Cataluña para Antigravity y Claude Code: 6 agentes expertos (redactor notarial, vecino desconfiado, registrador, fiscalista ATC, abogado-administrador y director de maquetación), motores deterministas en Python, corpus BOE de 405 preceptos con el texto oficial catalán del CCCat, 46 resoluciones verificadas y control de reformas normativas. Redacta, audita, cierra Asambleas y prepara la Notaría y el Registro con 0 errores registrales."
+description: "Comité de Propiedad Horizontal en Cataluña para Antigravity y Claude Code: 6 agentes expertos (redactor notarial, vecino desconfiado, registrador, fiscalista ATC, abogado-administrador y director de maquetación), motores deterministas en Python, corpus BOE de 409 preceptos con el texto oficial catalán del CCCat, 46 resoluciones verificadas y control de reformas normativas. Redacta, audita, cierra Asambleas y prepara la Notaría y el Registro con 0 errores registrales."
 ---
 
 *   **Ruta en repositorio**: `IA_Configuracion/plugins/comite-registral-cccat/`
@@ -24,7 +24,7 @@ Plugin común de **Antigravity y Claude Code** (**6 agentes expertos**) para red
 
 ## Arquitectura en Diez Capas Deterministas
 
-1. **Corpus Oficial del BOE (`405` preceptos de `20` normas, con el texto oficial catalán de los `206` preceptos del CCCat) + Catálogo Verificado (`46` resoluciones y sentencias de la Dirección General de Derecho y Entidades Jurídicas, la Dirección General de Seguridad Jurídica y Fe Pública y el TSJC) + `9` Manuales RAG (`00` a `08`) + control de reformas normativas (`control_cambios_normativos.py`)**.
+1. **Corpus Oficial del BOE (`409` preceptos de `20` normas, con el texto oficial catalán de los `206` preceptos del CCCat) + Catálogo Verificado (`46` resoluciones y sentencias de la Dirección General de Derecho y Entidades Jurídicas, la Dirección General de Seguridad Jurídica y Fe Pública y el TSJC) + `9` Manuales RAG (`00` a `08`) + control de reformas normativas (`control_cambios_normativos.py`)**.
 2. **Escáner Psicológico Bilingüe (`ES`/`CA`), Matriz Win-Win y Diff Diplomático (`lint_friccion_vecinal.py`)**:
    - Calcula el **Índice de Riesgo de Alarma Vecinal (`0–100`)** artículo por artículo en castellano y catalán, caza *trajes a medida* nominales, cláusulas punitivas ilegales (*multas, corte de suministros, intereses > 15 %*), muros de letra pequeña (`> 430` palabras), audita la **Matriz Win-Win por Subcomunidad** contra el Censo CSV y genera el reporte **`02b_Comparativa_Antes_Despues_Consenso.md`**.
 3. **Linter Jurídico Bilingüe (`ES`/`CA`), Geométrico A4 y Reconciliador Cruzado (`lint_registral_cccat.py` + `audit_expediente_cruzado.py`)**.
