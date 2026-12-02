@@ -1,17 +1,17 @@
 ---
 title: Plugin "comite-registral-cccat"
-description: "Suite integral v2.4.0 (6 agentes expertos incluido director-maquetacion-editorial + 15 motores deterministas bilingües ES/CA) para Propiedad Horizontal en Cataluña: Sándwich de Doble Llave con 'Vecino Desconfiado' (auditor-consenso-vecinal + lint_friccion_vecinal.py con auditoría de tipografía/márgenes, Matriz Win-Win y Diff Diplomático + kit-consenso dinámico), maquetación notarial A4 sin compresión (director-maquetacion-editorial), 376 preceptos BOE + 17 resoluciones, cierre 1-clic desde Excel (--from-excel), Notas Simples vs Censo (art. 20 LH), derramas 0,00 € desvío, Modelo 600 ATC / monitorios 4+1 años y defensa STC 4/2014."
+description: "Comité de Propiedad Horizontal en Cataluña para Antigravity y Claude Code: 6 agentes expertos (redactor notarial, vecino desconfiado, registrador, fiscalista ATC, abogado-administrador y director de maquetación), motores deterministas en Python, corpus BOE de 376 preceptos y 17 resoluciones. Redacta, audita, cierra Asambleas y prepara la Notaría y el Registro con 0 errores registrales."
 ---
 
 *   **Ruta en repositorio**: `IA_Configuracion/plugins/comite-registral-cccat/`
-*   **Versión**: `v2.4.0`
+*   **Versión**: `v2.5.0`
 *   **Estado**: Activo
 
 ---
 
-# Comité Registral, Consenso Vecinal, Maquetación Notarial, Fiscal ATC y PH CCCat (`comite-registral-cccat` v2.4.0)
+# Comité Registral, Consenso Vecinal, Maquetación Notarial, Fiscal ATC y PH CCCat (`comite-registral-cccat` v2.5.0)
 
-Plugin especializado de Antigravity (**Unanimity, Print Quality & Industrial End-to-End Edition · 6 Agentes Expertos**) para redactar, diplomar ante los vecinos, maquetar con ergonomía notarial sin compresión, auditar, celebrar Asambleas y blindar en Notaría y Registro **Estatutos, Reglamentos, Convocatorias, Cartas Explicativas y Dossiers Q&A de Sala, Papeletas nominales, Mesas en Excel vivo (`.xlsx`), Actas bilingües (`ca`/`es`), Certificados, Minutas `.docx`, Modelos 600 ATC, Derramas complejas, Monitorios y Recursos Gubernativos (`DGDyEJ` / `DGSJFP`)** en Cataluña.
+Plugin común de **Antigravity y Claude Code** (**6 agentes expertos**) para redactar, diplomar ante los vecinos, maquetar con ergonomía notarial sin compresión, auditar, celebrar Asambleas y blindar en Notaría y Registro **Estatutos, Reglamentos, Convocatorias, Cartas Explicativas y Dossiers Q&A de Sala, Papeletas nominales, hojas de escrutinio (`.xlsx`, opcionales), Actas bilingües (`ca`/`es`), Certificados, Minutas `.docx`, Modelos 600 ATC, Derramas complejas, Monitorios y Recursos Gubernativos (`DGDyEJ` / `DGSJFP`)** en Cataluña.
 
 ## Los 6 Subagentes Especializados del Comité (`agents/`)
 
@@ -22,18 +22,29 @@ Plugin especializado de Antigravity (**Unanimity, Print Quality & Industrial End
 5. **`experto-fiscal-atc-catastro`**: Fiscalista inmobiliario y autonómico catalán (**ATC Modelo 600**, Libro VI del Código Tributario de Cataluña `DLeg 1/2024`, `art. 31.2 TRLITPAJD`, IVA obras, `Modelo 184` y Catastro `TRLCI`).
 6. **`abogado-administrador-comunidades`**: Letrado procesalista y Administrador de Fincas en Cataluña (monitorios con afección real `4+1` años `art. 553-5.1 CCCat`, impugnaciones `553-31`, pisos turísticos `HUT`, obras/fotovoltaica/VE `553-30.3` y mediación `Ley 15/2009`).
 
-## Arquitectura en Diez Capas Deterministas (`v2.3.0`)
+## Arquitectura en Diez Capas Deterministas
 
 1. **Corpus Oficial del BOE (`376` preceptos de `20` normas) + Catálogo Verificado (`17` resoluciones) + `8` Manuales RAG (`00` a `07`)**.
-2. **Escáner Psicológico Bilingüe (`ES`/`CA`), Matriz Win-Win y Diff Diplomático (`lint_friccion_vecinal.py` v2.3.1)**:
+2. **Escáner Psicológico Bilingüe (`ES`/`CA`), Matriz Win-Win y Diff Diplomático (`lint_friccion_vecinal.py`)**:
    - Calcula el **Índice de Riesgo de Alarma Vecinal (`0–100`)** artículo por artículo en castellano y catalán, caza *trajes a medida* nominales, cláusulas punitivas ilegales (*multas, corte de suministros, intereses > 15 %*), muros de letra pequeña (`> 430` palabras), audita la **Matriz Win-Win por Subcomunidad** contra el Censo CSV y genera el reporte **`02b_Comparativa_Antes_Despues_Consenso.md`**.
 3. **Linter Jurídico Bilingüe (`ES`/`CA`), Geométrico A4 y Reconciliador Cruzado (`lint_registral_cccat.py` + `audit_expediente_cruzado.py`)**.
 4. **Auditor de Tracto Sucesivo desde Notas Simples PDF (`audit_tracto_notas_simples.py`)**.
 5. **Motor de Calendario Registral Fecha a Fecha (`calendario_plazos_cccat.py`)**.
-6. **Cierre 1-Clic desde Excel Vivo "Día D" (`export_mesa_asamblea.py` -> `--from-excel` en `sync_acta_certificado.py`)**.
+6. **Cierre del escrutinio en el acta, el anexo y el certificado (`sync_acta_certificado.py`)**, desde la hoja de cálculo opcional de `export_mesa_asamblea.py` o con selectores de entidades.
 7. **Producción Editorial A4 / PDF / `.docx` y Kit de Persuasión en Sala (`generar_documentos_secretaria.py`)**:
    - Subcomandos `papeletas` (3/página A4), `certificado-mora` (1 cara A4), `minuta-docx` (Word nativo) y **`kit-consenso`** (`Carta_Informativa_Vecinos_A4.html` + `Dossier_Objeciones_Sala_QA.md`).
 8. **Calculadora de Derramas Complejas sin Descuadre (`reparto_derrama_cccat.py`, `0,00 €` desvío)**.
 9. **Motor de Morosidad (`4+1` años) y Simulador Fiscal ATC/AEAT (`liquidar_mora_y_fiscalidad.py`)**.
-10. **Defensa Post-Calificación (`defensa_calificacion_negativa.py`) + Orquestador con Checkpoints (`run_comite_registral.py`)**.
+10. **Defensa Post-Calificación (`defensa_calificacion_negativa.py`) + Orquestador con puntos de control (`comite_registral_core.py`)**.
+
+## Uso en Antigravity y en Claude Code
+
+| | Antigravity | Claude Code |
+|---|---|---|
+| Agentes | `agents/*.md` tal cual | `control.mjs sync-skills` los copia a `~/.claude/agents` traduciendo herramientas (`read_file` → `Read`, `run_command` → `Bash`…) y rutas (`~/.gemini/config` → `Desktop\IA_Configuracion`) |
+| Comité completo | `run_workflow` con `run_comite_registral.py` | `python comite_registral_cli.py --expediente-dir "<carpeta>" --modo <modo>` |
+| Agentes expertos | los lanza `agent()` de Antigravity | el comité deja encargos en `comite_registral_outputs/encargos/`; Claude lanza los subagentes (a la vez), guarda sus respuestas y repite el comando |
+| Lógica | `comite_registral_core.py` (común) | `comite_registral_core.py` (común) |
+
+Pruebas: `python test_registral_tools.py` (26 pruebas). Las de cierre usan `scripts/datos_prueba/`, anonimizados, para no depender del expediente real.
 
