@@ -122,7 +122,7 @@ Cada carpeta de documento incluye un archivo ligero **`editorial.meta.json`** qu
 
 ## Catálogo Vivo de Publicaciones A4 (28 Documentos)
 
-Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/catalog.js` (última compilación editorial: `2026-12-01` · **132 páginas A4** vectoriales · **24 exportaciones Word**):
+Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/catalog.js` (última compilación editorial: `2026-12-02` · **132 páginas A4** vectoriales · **24 exportaciones Word**):
 
 | Cliente / Ámbito | Título del Documento | Preset | Extensión y Formatos | Estado | Compilado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -132,14 +132,14 @@ Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/cata
 | **OCA Global** | Protocolo y Checklist de Due Diligence Técnica: Álabe Ingenieros (Fase 2) | `oca_global` | 2 págs. (PDF + DOCX) | Protocolo Fase 2 | 2026-11-10 |
 | **OCA Global** | Pressupost 2026/2027 · OCA Global | `oca_global` | 1 págs. (PDF + HTML) | Esborrany base | 2026-11-27 |
 | **CP Mercat Devesa** | N00 · Título Modificativo y Estatutos Originarios de 1984 (Escritura 3.093) y Expediente Municipal (1983–1994) | `actas_comunidad` | 5 págs. (PDF + DOCX) | Antecedente 1984 (A sustituir por N01) | 2026-11-22 |
-| **CP Mercat Devesa** | N01 · Estatutos de la Comunidad General del Mercado de la Devesa (Texto Refundido) | `actas_comunidad` | 7 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 | 2026-12-01 |
+| **CP Mercat Devesa** | N01 · Estatutos de la Comunidad General del Mercado de la Devesa (Texto Refundido) | `actas_comunidad` | 7 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 | 2026-12-02 |
 | **CP Mercat Devesa** | N02-ALM · Proyecto de Estatutos Particulares de la Comunidad de Propietarios de Almacenes (Sustitución Apartado C de 1984) | `actas_comunidad` | 6 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-12-01 |
 | **CP Mercat Devesa** | N03-PAR · Proyecto de Estatutos Particulares de la Comunidad de Propietarios de Paradas (Sustitución Apartado B de 1984) | `actas_comunidad` | 5 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-11-29 |
 | **CP Mercat Devesa** | N04-LOC · Proyecto de Estatutos Particulares de la Comunidad de Propietarios de Locales (Regulación Estatutaria Propia) | `actas_comunidad` | 4 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-11-29 |
 | **CP Mercat Devesa** | JP-2026-12-14 [01] · Convocatoria y Orden del Día — Junta Ordinaria de Presidentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-11-29 |
 | **CP Mercat Devesa** | JP-2026-12-14 [02] · Acta de la Reunión Ordinaria de la Junta de Presidentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-11-29 |
 | **CP Mercat Devesa** | AG-2027-01-15 [01] · Convocatoria y Orden del Día — Asamblea General Extraordinaria | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-11-29 |
-| **CP Mercat Devesa** | AG-2027-01-15 [01B] · Guía Resumen para Propietarios (FAQ) y Boletín Suelto de Delegación de Voto | `actas_comunidad` | 3 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-11-29 |
+| **CP Mercat Devesa** | AG-2027-01-15 [01B] · Guía Resumen para Propietarios (FAQ) y Boletín Suelto de Delegación de Voto | `actas_comunidad` | 3 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-02 |
 | **CP Mercat Devesa** | AG-2027-01-15 [02] · Hoja de Firmas, Delegaciones y Voto | `actas_comunidad` | 5 págs. (PDF + HTML) | Generada desde el censo · 01/12/2026 | 2026-12-01 |
 | **CP Mercat Devesa** | AG-2027-01-15 [02B] · Seguimiento de Notificaciones (uso interno de Secretaría) | `actas_comunidad` | 5 págs. (PDF + HTML) | Plantilla generada desde el censo | 2026-12-01 |
 | **CP Mercat Devesa** | AG-2027-01-15 [03] · Acta de la Asamblea General Extraordinaria y Notificación a Ausentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-01 |
