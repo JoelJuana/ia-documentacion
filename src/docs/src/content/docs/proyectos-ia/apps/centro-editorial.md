@@ -94,7 +94,7 @@ docs/editorial/
 | **`seat_124_taller`** | **SEAT 124 FL** | Rojo SEAT `#C8102E` · Carbón `#111827` · Ámbar Bosch `#D97706` | `Barlow Condensed` + `IBM Plex Sans` + `JetBrains Mono` | 1. **Manual Eléctrico y Fichas de Circuito SVG**<br>*(Alta densidad técnica + DIN 72552 · 30 Hojas)* |
 
 <!-- AUTO-EDITORIAL-STATS:START -->
-> **Estado actual del catálogo editorial:** **32 documentos activos** (**140 páginas A4** y **28 archivos Word `.docx`**) — Compra Farmacia: **1** · Ramón Turró: **1** · OCA Global: **3** · CP Mercat Devesa: **26** · SEAT 124 FL: **1**.
+> **Estado actual del catálogo editorial:** **36 documentos activos** (**145 páginas A4** y **32 archivos Word `.docx`**) — CP Mercat Devesa: **30** · Compra Farmacia: **1** · Ramón Turró: **1** · OCA Global: **3** · SEAT 124 FL: **1**.
 <!-- AUTO-EDITORIAL-STATS:END -->
 
 ---
@@ -120,42 +120,46 @@ Cada carpeta de documento incluye un archivo ligero **`editorial.meta.json`** qu
 
 ---
 
-## Catálogo Vivo de Publicaciones A4 (32 Documentos)
+## Catálogo Vivo de Publicaciones A4 (36 Documentos)
 
-Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/catalog.js` (última compilación editorial: `2026-12-02` · **140 páginas A4** vectoriales · **28 exportaciones Word**):
+Inventario sincronizado automáticamente desde `IA_Proyectos/docs/editorial/catalog.js` (última compilación editorial: `2026-12-02` · **145 páginas A4** vectoriales · **32 exportaciones Word**):
 
 | Cliente / Ámbito | Título del Documento | Preset | Extensión y Formatos | Estado | Compilado |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **CP Mercat Devesa** | Censo Maestro Registral, Catastral y Conciliación de Cuotas (153 Entidades) | `actas_comunidad` | 6 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
 | **Compra Farmacia** | Dossier Estratégico de Compraventa de Farmacia — Socios, Vendedor y Comprador | `dossier_financiero` | 3 págs. (PDF + DOCX) | Estrategia 3 Bloques (3 Págs.) | 2026-11-10 |
+| **CP Mercat Devesa** | Radiografía Arquitectónica-Registral del Edificio por Plantas y Auditoría de Discrepancias | `actas_comunidad` | 6 págs. (PDF + DOCX) | Vigente | 2026-12-01 |
 | **Ramón Turró** | Plan de Negocio y Estrategia Financiera — Proyecto Hotelero Ramón Turró (Girona) | `dossier_financiero` | 10 págs. (PDF + DOCX) | Aprobable 10/10 · Gate 0 (10 Págs.) | 2026-11-25 |
+| **CP Mercat Devesa** | Auditoría de Proyectos (1983–1984), Atlas de 23 Planos 1:50 y Licencias Municipales | `actas_comunidad` | 6 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
 | **OCA Global** | Due Diligence preliminar: Álabe Ingenieros (Fase 1) | `oca_global` | 2 págs. (PDF + DOCX) | Validado | 2026-11-10 |
 | **OCA Global** | Protocolo y Checklist de Due Diligence Técnica: Álabe Ingenieros (Fase 2) | `oca_global` | 2 págs. (PDF + DOCX) | Protocolo Fase 2 | 2026-11-10 |
+| **CP Mercat Devesa** | Título Modificativo y Estatutos Originarios de 1984 (Escritura 3.093) y Expediente Municipal (1983–1994) | `actas_comunidad` | 5 págs. (PDF + DOCX) | Antecedente 1984 (A sustituir por N01) | 2026-12-02 |
+| **CP Mercat Devesa** | Estatutos de la Comunidad General del Mercado de la Devesa (Texto Refundido) | `actas_comunidad` | 7 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 | 2026-12-02 |
 | **OCA Global** | Pressupost 2026/2027 · OCA Global | `oca_global` | 1 págs. (PDF + HTML) | Esborrany base | 2026-11-27 |
-| **CP Mercat Devesa** | N00 · Título Modificativo y Estatutos Originarios de 1984 (Escritura 3.093) y Expediente Municipal (1983–1994) | `actas_comunidad` | 5 págs. (PDF + DOCX) | Antecedente 1984 (A sustituir por N01) | 2026-11-22 |
-| **CP Mercat Devesa** | N01 · Estatutos de la Comunidad General del Mercado de la Devesa (Texto Refundido) | `actas_comunidad` | 7 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 | 2026-12-02 |
-| **CP Mercat Devesa** | N02-ALM · Proyecto de Estatutos Particulares de la Comunidad de Propietarios de Almacenes (Sustitución Apartado C de 1984) | `actas_comunidad` | 6 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-12-01 |
-| **CP Mercat Devesa** | N03-PAR · Proyecto de Estatutos Particulares de la Comunidad de Propietarios de Paradas (Sustitución Apartado B de 1984) | `actas_comunidad` | 5 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-11-29 |
-| **CP Mercat Devesa** | N04-LOC · Proyecto de Estatutos Particulares de la Comunidad de Propietarios de Locales (Regulación Estatutaria Propia) | `actas_comunidad` | 4 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-11-29 |
-| **CP Mercat Devesa** | JP-2026-12-14 [01] · Convocatoria y Orden del Día — Junta Ordinaria de Presidentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-11-29 |
-| **CP Mercat Devesa** | JP-2026-12-14 [02] · Acta de la Reunión Ordinaria de la Junta de Presidentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-11-29 |
-| **CP Mercat Devesa** | AG-2027-01-15 [01] · Convocatoria y Orden del Día — Asamblea General Extraordinaria | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-11-29 |
-| **CP Mercat Devesa** | AG-2027-01-15 [01B] · Guía Resumen para Propietarios (FAQ) y Boletín Suelto de Delegación de Voto | `actas_comunidad` | 3 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-02 |
-| **CP Mercat Devesa** | AG-2027-01-15 [02] · Hoja de Firmas, Delegaciones y Voto | `actas_comunidad` | 5 págs. (PDF + HTML) | Generada desde el censo · 01/12/2026 | 2026-12-01 |
-| **CP Mercat Devesa** | AG-2027-01-15 [02B] · Seguimiento de Notificaciones (uso interno de Secretaría) | `actas_comunidad` | 5 págs. (PDF + HTML) | Plantilla generada desde el censo | 2026-12-01 |
-| **CP Mercat Devesa** | AG-2027-01-15 [03] · Acta de la Asamblea General Extraordinaria y Notificación a Ausentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-01 |
-| **CP Mercat Devesa** | AG-2027-01-15 [03B] · Anexo al Acta de Efectividad Definitiva y Resultado Final por Unanimidad | `actas_comunidad` | 1 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-11-29 |
-| **CP Mercat Devesa** | AG-2027-01-15 [04] · Certificado de Acuerdos y Firmeza para Notaría y Registro | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-01 |
-| **CP Mercat Devesa** | AG-2027-01-15 [05] · Minuta Notarial de Elevación a Público y Guía Doble Modelo 600 ATC | `actas_comunidad` | 3 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-01 |
-| **CP Mercat Devesa** | ST-2026-08-17 · Acta de Sesión de Trabajo con Comunidad de Aparcamientos | `actas_comunidad` | 5 págs. (PDF + DOCX) | Antecedente Cerrado | 2026-11-16 |
-| **CP Mercat Devesa** | ST-2026-10-07 · Documento de Trabajo y Alineación Técnica con Letrado | `actas_comunidad` | 2 págs. (PDF + DOCX) | Antecedente Cerrado | 2026-11-16 |
-| **CP Mercat Devesa** | ST-2026-11-29 · Respuestas de sala para la Asamblea General (uso interno) | `actas_comunidad` | 2 págs. (PDF + DOCX) | Uso interno | 2026-11-29 |
-| **CP Mercat Devesa** | ST-2026-11-21 · Censo Maestro Registral, Catastral y Conciliación de Cuotas (153 Entidades) | `actas_comunidad` | 6 págs. (PDF + DOCX) | Vigente | 2026-11-28 |
-| **CP Mercat Devesa** | Ficha 1 · Comunidad de Propietarios de Paradas (62,082 %): Historia, Pactos y Cómo Plantear el Boletín | `actas_comunidad` | 2 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
-| **CP Mercat Devesa** | ST-2026-11-21-B · Radiografía Arquitectónica-Registral del Edificio por Plantas y Auditoría de Discrepancias | `actas_comunidad` | 6 págs. (PDF + DOCX) | Vigente | 2026-12-01 |
-| **CP Mercat Devesa** | Ficha 2 · Comunidad de Propietarios de Aparcamientos (17,519 %): Historia, Pactos y Cómo Plantear el Boletín | `actas_comunidad` | 2 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
-| **CP Mercat Devesa** | ST-2026-11-21-C · Auditoría de Proyectos (COAC y Actividades), Atlas de 23 Planos 1:50 y Licencias Municipales (1983–1985) | `actas_comunidad` | 6 págs. (PDF + DOCX) | Vigente | 2026-11-25 |
-| **CP Mercat Devesa** | Ficha 3 · Comunidad de Propietarios de Locales (14,064 %): Historia, Pactos y Cómo Plantear el Boletín | `actas_comunidad` | 2 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
-| **CP Mercat Devesa** | ST-2026-11-24 · Estrategia y Protocolo Operativo de Blindaje Registral (Controles Extrínsecos y Plantilla para Administradores) | `actas_comunidad` | 3 págs. (PDF + DOCX) | Vigente | 2026-12-01 |
-| **CP Mercat Devesa** | Ficha 4 · Comunidad de Propietarios de Almacenes (6,335 %): Historia, Pactos y Cómo Plantear el Boletín | `actas_comunidad` | 2 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
+| **CP Mercat Devesa** | 2026-12-14 [01] · Convocatoria y Orden del Día — Junta Ordinaria de Presidentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-02 |
+| **CP Mercat Devesa** | 2026-12-14 [01B] · Anexo Documental de Estado de Cuentas (2025–2026) y Presupuesto Ordinario (2026–2027) | `actas_comunidad` | 1 págs. (PDF + DOCX) | Pendiente extracto | 2026-12-02 |
+| **CP Mercat Devesa** | 2026-12-14 [02] · Acta de la Reunión Ordinaria de la Junta de Presidentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-02 |
+| **CP Mercat Devesa** | 2027-01-15 [01] · Convocatoria y Orden del Día — Asamblea General Extraordinaria | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-02 |
+| **CP Mercat Devesa** | 2027-01-15 [01B] · Guía para Propietarios y Boletín Oficial de Delegación de Voto | `actas_comunidad` | 3 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-02 |
+| **CP Mercat Devesa** | 2027-01-15 [02] · Hoja de Control de Asistencia, Delegaciones y Escrutinio | `actas_comunidad` | 5 págs. (PDF + HTML) | Generada desde el censo · 01/12/2026 | 2026-12-01 |
+| **CP Mercat Devesa** | 2027-01-15 [02B] · Hoja Interna de Seguimiento de Notificaciones y Oposiciones | `actas_comunidad` | 5 págs. (PDF + HTML) | Plantilla generada desde el censo | 2026-12-01 |
+| **CP Mercat Devesa** | 2027-01-15 [03] · Acta de la Asamblea General Extraordinaria y Notificación a Ausentes | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-01 |
+| **CP Mercat Devesa** | 2027-01-15 [03B] · Anexo al Acta de Efectividad Definitiva y Resultado Final | `actas_comunidad` | 1 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-11-29 |
+| **CP Mercat Devesa** | 2027-01-15 [04] · Certificado de Acuerdos y Firmeza para Notaría y Registro | `actas_comunidad` | 2 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-01 |
+| **CP Mercat Devesa** | 2027-01-15 [05] · Minuta Notarial de Elevación a Público y Ficha Modelo 600 ATC | `actas_comunidad` | 3 págs. (PDF + DOCX) | Texto auditado · AUD-2026-11-29 AG/JP | 2026-12-02 |
+| **CP Mercat Devesa** | 2026-08-17 · Acta de Sesión de Trabajo con la Comunidad de Aparcamientos | `actas_comunidad` | 5 págs. (PDF + DOCX) | Antecedente Cerrado | 2026-11-16 |
+| **CP Mercat Devesa** | 2026-10-07 · Documento de Trabajo y Alineación Técnica con Letrado | `actas_comunidad` | 2 págs. (PDF + DOCX) | Antecedente Cerrado | 2026-11-16 |
+| **CP Mercat Devesa** | 2026-11-24 · Estrategia Operativa de Blindaje Registral y Cláusula para Certificados de Deuda | `actas_comunidad` | 3 págs. (PDF + DOCX) | Vigente | 2026-12-01 |
+| **CP Mercat Devesa** | 2026-11-29 · Respuestas de Sala para la Asamblea General (uso interno de la Presidencia) | `actas_comunidad` | 2 págs. (PDF + DOCX) | Uso interno | 2026-11-29 |
+| **CP Mercat Devesa** | Libro de Actas Oficial de la Comunidad General · Diligencia Registral, Índice Histórico y Asientos 2026–2027 | `actas_comunidad` | 1 págs. (PDF + DOCX) | Pendiente escaneo | 2026-12-02 |
+| **CP Mercat Devesa** | Control Anual de Tesorería, Fondo de Reserva y Pólizas de Seguro del Edificio (Artículos 11 y 15) | `actas_comunidad` | 1 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
+| **CP Mercat Devesa** | Plantilla Unificada de Ratificación de Pactos en las Juntas de cada Comunidad (Antes del 15/01/2027) | `actas_comunidad` | 2 págs. (PDF + DOCX) | Listo para entregar | 2026-12-02 |
 | **SEAT 124 FL** | Manual de Instalación Eléctrica SEAT 124 FL (1430 / 1600 Biárbol) | `seat_124_taller` | 30 págs. (PDF + HTML) | Edición Taller (30 Hojas) | 2026-11-10 |
+| **CP Mercat Devesa** | Comunidad de Paradas (62,082 %) · Ficha de Síntesis, Intereses y Encaje Estatutario | `actas_comunidad` | 2 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
+| **CP Mercat Devesa** | Comunidad de Paradas (62,082 %) · Proyecto de Estatutos Particulares (fase posterior) | `actas_comunidad` | 5 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-11-29 |
+| **CP Mercat Devesa** | Comunidad de Aparcamientos (17,519 %) · Ficha de Síntesis, Intereses y Encaje Estatutario | `actas_comunidad` | 2 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
+| **CP Mercat Devesa** | Comunidad de Locales (14,064 %) · Ficha de Síntesis, Intereses y Encaje Estatutario | `actas_comunidad` | 2 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
+| **CP Mercat Devesa** | Comunidad de Locales (14,064 %) · Proyecto de Estatutos Particulares (fase posterior) | `actas_comunidad` | 4 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-11-29 |
+| **CP Mercat Devesa** | Comunidad de Almacenes (6,335 %) · Ficha de Síntesis, Intereses y Encaje Estatutario | `actas_comunidad` | 2 págs. (PDF + DOCX) | Vigente | 2026-12-02 |
+| **CP Mercat Devesa** | Comunidad de Almacenes (6,335 %) · Proyecto de Estatutos Particulares (fase posterior) | `actas_comunidad` | 6 págs. (PDF + DOCX) | Borrador Preparado (Fase Posterior a N01) | 2026-12-02 |
 
